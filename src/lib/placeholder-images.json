@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Modern luxury property in Karachi",
+      "imageUrl": "https://picsum.photos/seed/stn-hero/1920/1080",
+      "imageHint": "luxury real estate"
+    },
+    {
+      "id": "service-sales",
+      "description": "Sales handshake",
+      "imageUrl": "https://picsum.photos/seed/stn-sales/600/400",
+      "imageHint": "real estate sales"
+    },
+    {
+      "id": "service-investment",
+      "description": "Financial growth charts",
+      "imageUrl": "https://picsum.photos/seed/stn-invest/600/400",
+      "imageHint": "property investment"
+    },
+    {
+      "id": "client-1",
+      "description": "Client Syed Nadeem",
+      "imageUrl": "https://picsum.photos/seed/syed-nadeem/100/100",
+      "imageHint": "portrait man"
+    },
+    {
+      "id": "client-2",
+      "description": "Client Umair Zaidi",
+      "imageUrl": "https://picsum.photos/seed/umair-zaidi/100/100",
+      "imageHint": "portrait man"
+    },
+    {
+      "id": "client-3",
+      "description": "Client Profile 3",
+      "imageUrl": "https://picsum.photos/seed/client3/100/100",
+      "imageHint": "portrait woman"
+    }
+  ]
 }
