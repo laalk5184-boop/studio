@@ -18,24 +18,106 @@ import {
   ChevronDown, 
   Heart, 
   Home, 
-  X 
+  X,
+  Check
 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import Image from 'next/image';
+
+type SortOption = 'newest' | 'price-low' | 'price-high' | 'area';
 
 export default function MarketplacePage() {
   const [search, setSearch] = useState('');
   const [cityFilter, setCityFilter] = useState('All');
   const [typeFilter, setTypeFilter] = useState('All');
   const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
+  const [sortBy, setSortBy] = useState<SortOption>('newest');
 
   const filtered = useMemo(() => {
-    return PROPERTIES.filter(p => {
+    let result = PROPERTIES.filter(p => {
       const matchSearch = p.title.toLowerCase().includes(search.toLowerCase()) || p.location.toLowerCase().includes(search.toLowerCase());
       const matchCity = cityFilter === 'All' || p.city === cityFilter;
       const matchType = typeFilter === 'All' || p.type === typeFilter;
       return matchSearch && matchCity && matchType;
     });
-  }, [search, cityFilter, typeFilter]);
+
+    if (sortBy === 'price-low') {
+      result.sort((a, b) => a.price - b.price);
+    } else if (sortBy === 'price-high') {
+      result.sort((a, b) => b.price - a.price);
+    } else if (sortBy === 'area') {
+      result.sort((a, b) => {
+        const areaA = parseInt(a.area) || 0;
+        const areaB = parseInt(b.area) || 0;
+        return areaB - areaA;
+      });
+    } else {
+      result.sort((a, b) => Number(b.id) - Number(a.id));
+    }
+
+    return result;
+  }, [search, cityFilter, typeFilter, sortBy]);
+
+  const sortLabels: Record<SortOption, string> = {
+    'newest': 'Newest First',
+    'price-low': 'Price: Low to High',
+    'price-high': 'Price: High to Low',
+    'area': 'Largest Area'
+  };
+
+  const FilterContent = () => (
+    <div className="space-y-10">
+      <div className="space-y-4">
+        <h4 className="text-sm font-black uppercase tracking-widest text-primary">City</h4>
+        <div className="flex flex-col gap-2">
+          {['All', 'Karachi', 'Lahore', 'Islamabad'].map(city => (
+            <button 
+              key={city} 
+              onClick={() => setCityFilter(city)}
+              className={`flex justify-between items-center p-3 rounded-xl transition-all font-bold ${cityFilter === city ? 'bg-primary text-background' : 'hover:bg-muted text-muted-foreground'}`}
+            >
+              {city} {cityFilter === city && <Check className="w-4 h-4" />}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <h4 className="text-sm font-black uppercase tracking-widest text-primary">Property Type</h4>
+        <div className="flex flex-wrap gap-2">
+          {['All', 'House', 'Villa', 'Apartment', 'Plot', 'Commercial'].map(type => (
+            <Badge 
+              key={type} 
+              onClick={() => setTypeFilter(type)}
+              className={`cursor-pointer px-4 py-2 rounded-lg text-sm transition-all ${typeFilter === type ? 'bg-primary text-background' : 'bg-muted text-muted-foreground hover:bg-muted/80'}`}
+            >
+              {type}
+            </Badge>
+          ))}
+        </div>
+      </div>
+
+      <div className="p-8 rounded-[2rem] bg-primary/10 border border-primary/20 space-y-6">
+        <h3 className="text-2xl font-black font-headline">Need Expert Advice?</h3>
+        <p className="text-muted-foreground text-sm font-medium">Connect with our top regional experts for a free consultation.</p>
+        <Link href="/contact" className="block">
+          <Button className="w-full bg-primary text-background font-black rounded-xl h-12">Contact Agent</Button>
+        </Link>
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -52,14 +134,25 @@ export default function MarketplacePage() {
             />
           </div>
           <div className="flex items-center gap-4">
-            <Button variant="outline" className="rounded-full border-primary/20 hover:border-primary">
-              <SlidersHorizontal className="w-4 h-4 mr-2" /> Filters
-            </Button>
-            <div className="flex bg-muted rounded-full p-1">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" className="xl:hidden rounded-full border-primary/20 hover:border-primary">
+                  <SlidersHorizontal className="w-4 h-4 mr-2" /> Filters
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[300px] bg-background border-r border-primary/10">
+                <SheetHeader className="mb-8">
+                  <SheetTitle className="font-headline font-black text-2xl uppercase italic">Filters</SheetTitle>
+                </SheetHeader>
+                <FilterContent />
+              </SheetContent>
+            </Sheet>
+            
+            <div className="hidden sm:flex bg-muted rounded-full p-1">
               <Button 
                 variant={viewMode === 'grid' ? 'default' : 'ghost'} 
                 size="sm" 
-                className="rounded-full px-4"
+                className={`rounded-full px-4 ${viewMode === 'grid' ? 'bg-primary text-background' : ''}`}
                 onClick={() => setViewMode('grid')}
               >
                 <Grid className="w-4 h-4 mr-2" /> Grid
@@ -67,7 +160,7 @@ export default function MarketplacePage() {
               <Button 
                 variant={viewMode === 'map' ? 'default' : 'ghost'} 
                 size="sm" 
-                className="rounded-full px-4"
+                className={`rounded-full px-4 ${viewMode === 'map' ? 'bg-primary text-background' : ''}`}
                 onClick={() => setViewMode('map')}
               >
                 <MapIcon className="w-4 h-4 mr-2" /> Map
@@ -79,42 +172,8 @@ export default function MarketplacePage() {
 
       <div className="max-w-[1600px] mx-auto px-6 py-12 flex gap-12">
         {/* Sidebar Filters */}
-        <aside className="w-80 hidden xl:block space-y-10">
-          <div className="space-y-4">
-            <h4 className="text-sm font-black uppercase tracking-widest text-primary">City</h4>
-            <div className="flex flex-col gap-2">
-              {['All', 'Karachi', 'Lahore', 'Islamabad'].map(city => (
-                <button 
-                  key={city} 
-                  onClick={() => setCityFilter(city)}
-                  className={`flex justify-between items-center p-3 rounded-xl transition-all font-bold ${cityFilter === city ? 'bg-primary text-background' : 'hover:bg-muted text-muted-foreground'}`}
-                >
-                  {city} <ChevronDown className="w-4 h-4 opacity-30" />
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <h4 className="text-sm font-black uppercase tracking-widest text-primary">Property Type</h4>
-            <div className="flex flex-wrap gap-2">
-              {['All', 'House', 'Villa', 'Apartment', 'Plot', 'Commercial'].map(type => (
-                <Badge 
-                  key={type} 
-                  onClick={() => setTypeFilter(type)}
-                  className={`cursor-pointer px-4 py-2 rounded-lg text-sm transition-all ${typeFilter === type ? 'bg-primary text-background' : 'bg-muted text-muted-foreground hover:bg-muted/80'}`}
-                >
-                  {type}
-                </Badge>
-              ))}
-            </div>
-          </div>
-
-          <div className="p-8 rounded-[2rem] bg-primary/10 border border-primary/20 space-y-6">
-            <h3 className="text-2xl font-black font-headline">Need Expert Advice?</h3>
-            <p className="text-muted-foreground text-sm font-medium">Connect with our top regional experts for a free consultation.</p>
-            <Button className="w-full bg-primary text-background font-black rounded-xl h-12">Contact Agent</Button>
-          </div>
+        <aside className="w-80 hidden xl:block shrink-0">
+          <FilterContent />
         </aside>
 
         {/* Main Content */}
@@ -122,15 +181,63 @@ export default function MarketplacePage() {
           <div className="flex justify-between items-center">
             <h1 className="text-3xl font-black font-headline">{filtered.length} Properties <span className="text-primary">Found</span></h1>
             <div className="flex items-center gap-4 text-sm font-bold text-muted-foreground">
-              Sort by: <Button variant="ghost" className="text-foreground">Newest First <ChevronDown className="ml-2 w-4 h-4" /></Button>
+              Sort by: 
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="text-foreground font-black uppercase tracking-widest text-xs">
+                    {sortLabels[sortBy]} <ChevronDown className="ml-2 w-4 h-4 text-primary" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="bg-background border-primary/10">
+                  {Object.entries(sortLabels).map(([key, label]) => (
+                    <DropdownMenuItem 
+                      key={key} 
+                      onClick={() => setSortBy(key as SortOption)}
+                      className="font-bold hover:text-primary transition-colors cursor-pointer"
+                    >
+                      {label}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 2xl:grid-cols-3 gap-8">
-            {filtered.map(prop => (
-              <PropertyItem key={prop.id} property={prop} />
-            ))}
-          </div>
+          {viewMode === 'grid' ? (
+            <div className="grid md:grid-cols-2 2xl:grid-cols-3 gap-8">
+              {filtered.map(prop => (
+                <PropertyItem key={prop.id} property={prop} />
+              ))}
+            </div>
+          ) : (
+            <div className="relative h-[70vh] rounded-[2rem] overflow-hidden bg-muted/20 border border-primary/10 flex items-center justify-center group">
+              <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1920')] bg-cover grayscale" />
+              <div className="relative z-10 text-center space-y-4 max-w-md mx-auto p-8 glass rounded-3xl">
+                <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6 floating">
+                  <MapPin className="w-10 h-10 text-primary" />
+                </div>
+                <h3 className="text-3xl font-black font-headline italic">Interactive Map View</h3>
+                <p className="text-muted-foreground">Currently displaying {filtered.length} property clusters in Karachi, Lahore, and Islamabad. Full GIS integration pending.</p>
+                <Button onClick={() => setViewMode('grid')} className="bg-primary text-background font-black rounded-xl">Switch to Grid View</Button>
+              </div>
+              
+              {/* Mock Map Pins */}
+              {filtered.slice(0, 5).map((p, i) => (
+                <div 
+                  key={p.id} 
+                  className="absolute animate-pulse"
+                  style={{ 
+                    top: `${20 + i * 15}%`, 
+                    left: `${30 + i * 12}%` 
+                  }}
+                >
+                  <div className="bg-primary text-background px-3 py-1 rounded-full text-xs font-black shadow-xl scale-110">
+                    PKR {(p.price / 10000000).toFixed(1)} Cr
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           {filtered.length === 0 && (
             <div className="py-32 text-center space-y-6">
@@ -157,7 +264,10 @@ function PropertyItem({ property }: { property: Property }) {
           <div className="absolute top-4 left-4">
             <Badge className="bg-primary text-background font-black uppercase">{property.city}</Badge>
           </div>
-          <button className="absolute top-4 right-4 p-2 bg-background/50 backdrop-blur rounded-full text-white hover:text-primary transition-colors">
+          <button 
+            onClick={(e) => { e.preventDefault(); }}
+            className="absolute top-4 right-4 p-2 bg-background/50 backdrop-blur rounded-full text-white hover:text-primary transition-colors z-10"
+          >
             <Heart className="w-5 h-5" />
           </button>
           <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/90 to-transparent">
