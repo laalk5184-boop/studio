@@ -8,7 +8,18 @@ import { PROPERTIES, Property } from '@/app/data/mock-data';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Search, MapPin, SlidersHorizontal, Grid, Map as MapIcon, ChevronDown, Heart } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { 
+  Search, 
+  MapPin, 
+  SlidersHorizontal, 
+  Grid, 
+  Map as MapIcon, 
+  ChevronDown, 
+  Heart, 
+  Home, 
+  X 
+} from 'lucide-react';
 import Image from 'next/image';
 
 export default function MarketplacePage() {
