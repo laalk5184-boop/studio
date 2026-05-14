@@ -1,23 +1,52 @@
 
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
-import { Phone, Mail, MapPin, Clock, Send, MessageSquare } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, MessageSquare, Loader2 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
 export default function ContactPage() {
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    subject: '',
+    message: ''
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.name || !formData.phone) {
+      toast({
+        variant: "destructive",
+        title: "Missing Information",
+        description: "Please provide at least your name and phone number.",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setIsSubmitting(false);
+    
     toast({
       title: "Message Received",
-      description: "We'll get back to you within 2 hours.",
+      description: `Thank you ${formData.name}, we'll get back to you within 2 hours.`,
     });
+    
+    setFormData({ name: '', phone: '', subject: '', message: '' });
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
 
   return (
@@ -65,23 +94,55 @@ export default function ContactPage() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Name</label>
-                    <Input placeholder="Muhammad Ahmed" className="h-14 bg-background/50 border-primary/10 rounded-xl font-bold" />
+                    <Input 
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      placeholder="Muhammad Ahmed" 
+                      className="h-14 bg-background/50 border-primary/10 rounded-xl font-bold" 
+                    />
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Phone Number</label>
-                    <Input placeholder="+92 3XX XXXXXXX" className="h-14 bg-background/50 border-primary/10 rounded-xl font-bold" />
+                    <Input 
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      placeholder="+92 3XX XXXXXXX" 
+                      className="h-14 bg-background/50 border-primary/10 rounded-xl font-bold" 
+                    />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Subject</label>
-                  <Input placeholder="Inquiry about DHA Phase 6 Villa" className="h-14 bg-background/50 border-primary/10 rounded-xl font-bold" />
+                  <Input 
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                    placeholder="Inquiry about DHA Phase 6 Villa" 
+                    className="h-14 bg-background/50 border-primary/10 rounded-xl font-bold" 
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Your Message</label>
-                  <Textarea placeholder="How can we help you today?" className="min-h-[150px] bg-background/50 border-primary/10 rounded-xl font-bold" />
+                  <Textarea 
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    placeholder="How can we help you today?" 
+                    className="min-h-[150px] bg-background/50 border-primary/10 rounded-xl font-bold" 
+                  />
                 </div>
-                <Button type="submit" className="w-full h-14 bg-primary text-background font-black rounded-xl text-lg hover:scale-105 transition-transform">
-                  Send Inquiry <Send className="ml-2 w-5 h-5" />
+                <Button 
+                  type="submit" 
+                  disabled={isSubmitting}
+                  className="w-full h-14 bg-primary text-background font-black rounded-xl text-lg hover:scale-105 transition-transform"
+                >
+                  {isSubmitting ? (
+                    <>Processing <Loader2 className="ml-2 w-5 h-5 animate-spin" /></>
+                  ) : (
+                    <>Send Inquiry <Send className="ml-2 w-5 h-5" /></>
+                  )}
                 </Button>
               </form>
             </CardContent>

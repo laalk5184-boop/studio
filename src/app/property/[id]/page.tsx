@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Logo } from '@/components/Logo';
@@ -17,18 +17,29 @@ import {
   Heart, 
   Phone, 
   MessageSquare, 
-  Calendar,
+  Calendar as CalendarIcon,
   ArrowLeft,
   CheckCircle2,
   Download,
-  Eye
+  Eye,
+  Loader2
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
 
 export default function PropertyDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const property = PROPERTIES.find(p => p.id === id);
-  const agent = AGENTS[0]; // Mocking an assigned agent
+  const agent = AGENTS[0];
+  
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [isBooking, setIsBooking] = useState(false);
 
   if (!property) {
     return (
@@ -47,6 +58,17 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
     });
   };
 
+  const handleScheduleVisit = async () => {
+    if (!date) return;
+    setIsBooking(true);
+    await new Promise(r => setTimeout(r, 1500));
+    setIsBooking(false);
+    toast({
+      title: "Visit Scheduled!",
+      description: `Your appointment for ${format(date, 'PPP')} has been requested. ${agent.name} will call you shortly to confirm.`,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <nav className="glass sticky top-0 z-50 py-4 px-6 border-b border-primary/10">
@@ -56,14 +78,13 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
             <Link href="/marketplace">
               <Button variant="ghost" className="font-bold"><ArrowLeft className="w-4 h-4 mr-2" /> Marketplace</Button>
             </Link>
-            <Button variant="outline" className="rounded-full"><Share2 className="w-4 h-4" /></Button>
-            <Button variant="outline" className="rounded-full text-red-500"><Heart className="w-4 h-4" /></Button>
+            <Button variant="outline" className="rounded-full" onClick={() => handleAction("Sharing options coming soon")}><Share2 className="w-4 h-4" /></Button>
+            <Button variant="outline" className="rounded-full text-red-500" onClick={() => handleAction("Property added to your favorites")}><Heart className="w-4 h-4" /></Button>
           </div>
         </div>
       </nav>
 
       <main className="max-w-7xl mx-auto px-6 py-12 space-y-12">
-        {/* Hero Gallery */}
         <div className="grid md:grid-cols-4 gap-4 h-[60vh]">
           <div className="md:col-span-3 relative rounded-[2rem] overflow-hidden group">
             <Image src={property.image} alt={property.title} fill className="object-cover group-hover:scale-105 transition-transform duration-1000" />
@@ -85,7 +106,6 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
         </div>
 
         <div className="grid lg:grid-cols-3 gap-12">
-          {/* Main Content */}
           <div className="lg:col-span-2 space-y-10">
             <div className="space-y-4">
               <div className="flex flex-wrap gap-2">
@@ -133,13 +153,12 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
               <h3 className="text-3xl font-black font-headline">Location Maps</h3>
               <div className="aspect-video w-full rounded-[2rem] overflow-hidden bg-muted relative">
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <p className="text-muted-foreground font-bold">Google Maps Placeholder Interface</p>
+                  <p className="text-muted-foreground font-bold">Interactive GIS Maps Integration</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Sidebar Actions */}
           <aside className="space-y-8">
             <Card className="glass border-primary/20 p-8 rounded-[2rem] sticky top-32">
               <div className="space-y-8">
@@ -154,7 +173,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                 </div>
 
                 <div className="space-y-4">
-                  <Button className="w-full h-14 bg-primary text-background font-black rounded-xl text-lg hover:scale-105 transition-transform" onClick={() => handleAction("Call request sent to Zubair Ahmed")}>
+                  <Button className="w-full h-14 bg-primary text-background font-black rounded-xl text-lg hover:scale-105 transition-transform" onClick={() => handleAction(`Call request sent to ${agent.name}`)}>
                     <Phone className="w-5 h-5 mr-2" /> Call Now
                   </Button>
                   <Button variant="outline" className="w-full h-14 border-primary/20 text-primary font-black rounded-xl text-lg hover:bg-primary/10" asChild>
@@ -167,9 +186,30 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                 <div className="space-y-4 pt-6 border-t border-primary/10">
                   <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Schedule a Visit</p>
                   <div className="flex gap-2">
-                    <Button variant="secondary" className="flex-1 rounded-xl h-12 font-bold"><Calendar className="w-4 h-4 mr-2" /> Tomorrow</Button>
-                    <Button variant="secondary" className="flex-1 rounded-xl h-12 font-bold">Pick Date</Button>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button variant="secondary" className="w-full rounded-xl h-12 font-bold">
+                          <CalendarIcon className="w-4 h-4 mr-2" /> 
+                          {date ? format(date, "PPP") : "Pick Date"}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0 bg-background border-primary/10" align="end">
+                        <Calendar
+                          mode="single"
+                          selected={date}
+                          onSelect={setDate}
+                          initialFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
                   </div>
+                  <Button 
+                    disabled={!date || isBooking} 
+                    onClick={handleScheduleVisit}
+                    className="w-full bg-primary/20 text-primary hover:bg-primary hover:text-background font-black h-12 rounded-xl transition-all"
+                  >
+                    {isBooking ? <Loader2 className="w-5 h-5 animate-spin" /> : "Confirm Schedule"}
+                  </Button>
                 </div>
 
                 <div className="pt-6 space-y-4">
