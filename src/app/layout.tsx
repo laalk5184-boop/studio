@@ -3,8 +3,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'STN Elite Hub | Real Estate Excellence',
-  description: 'Professional, Trusted, and Fair Property Deals in Karachi. Sales, Investment, Rentals, and Valuation.',
+  title: 'UNIQUE PROPERTY | Pakistan\'s Premier Property Platform',
+  description: 'Buy, Sell, and Rent elite properties in Karachi, Lahore, and Islamabad. Professional, Trusted, and Fair Deals.',
 };
 
 export default function RootLayout({
