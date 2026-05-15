@@ -21,7 +21,9 @@ import {
   Sparkles,
   Building2,
   Gem,
-  ArrowUpRight
+  ArrowUpRight,
+  Calendar,
+  Tag
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -29,7 +31,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Logo } from '@/components/Logo';
 import { TypingEffect } from '@/components/TypingEffect';
-import { PROPERTIES } from '@/app/data/mock-data';
+import { PROPERTIES, BLOG_POSTS } from '@/app/data/mock-data';
 import { TrustCounters } from '@/components/TrustCounters';
 import { ServiceCard } from '@/components/ServiceCard';
 import { TestimonialCarousel } from '@/components/TestimonialCarousel';
@@ -94,6 +96,7 @@ export default function HomePage() {
   };
 
   const featuredProperties = PROPERTIES.filter(p => p.featured).slice(0, 6);
+  const latestArticles = BLOG_POSTS.slice(0, 6);
 
   return (
     <main className="relative min-h-screen bg-background text-foreground selection:bg-secondary/30">
@@ -121,6 +124,7 @@ export default function HomePage() {
         </div>
       </nav>
 
+      {/* Hero Section */}
       <header className="relative h-[95vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image 
@@ -184,6 +188,7 @@ export default function HomePage() {
         </div>
       </header>
 
+      {/* Featured Properties */}
       <section className="py-24 px-6 max-w-7xl mx-auto space-y-16">
         <div className="reveal flex flex-col md:flex-row justify-between items-end gap-8">
           <div className="space-y-4">
@@ -206,6 +211,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Services */}
       <section className="py-24 bg-muted/30 px-6">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="reveal"><ServiceCard title="DHA Acquisition" icon={ShieldCheck} description="Seamless procurement of high-yield properties in DHA Phase 1-8." /></div>
@@ -215,6 +221,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Trust Stats */}
       <section className="py-32 bg-primary text-primary-foreground overflow-hidden relative">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[120px] -mr-64 -mt-64" />
         <div className="relative z-10 max-w-7xl mx-auto px-6">
@@ -227,6 +234,49 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Latest Articles Section */}
+      <section className="py-24 px-6 max-w-7xl mx-auto space-y-16">
+        <div className="reveal flex flex-col md:flex-row justify-between items-end gap-8 text-center md:text-left">
+          <div className="space-y-4">
+            <h2 className="text-4xl md:text-6xl font-black font-headline tracking-tighter">Latest <span className="gradient-gold">Guides</span></h2>
+            <p className="text-muted-foreground text-lg max-w-xl italic">Expert insights for buying and selling property in DHA Karachi.</p>
+          </div>
+          <Link href="/blog">
+            <Button variant="outline" className="rounded-full h-12 px-8 border-primary/20 hover:border-primary group">
+              View All Insights <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
+            </Button>
+          </Link>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+          {latestArticles.map((post) => (
+            <Link key={post.slug} href={`/blog/${post.slug}`}>
+              <Card className="glass border-primary/10 overflow-hidden group h-full flex flex-col tilt-card">
+                <div className="relative aspect-video overflow-hidden">
+                  <Image src={post.image} alt={post.title} fill className="object-cover group-hover:scale-105 transition-transform duration-1000" />
+                  <div className="absolute top-4 left-4">
+                    <div className="bg-primary/80 backdrop-blur-md text-background px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center">
+                      <Tag className="w-3 h-3 mr-2" /> {post.category}
+                    </div>
+                  </div>
+                </div>
+                <div className="p-8 space-y-4 flex-1 flex flex-col">
+                  <div className="flex items-center text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                    <Calendar className="w-4 h-4 mr-2 text-primary" /> {post.date}
+                  </div>
+                  <h3 className="text-2xl font-black font-headline tracking-tighter group-hover:text-primary transition-colors leading-tight">{post.title}</h3>
+                  <p className="text-muted-foreground font-medium line-clamp-3 flex-1">{post.excerpt}</p>
+                  <Button variant="link" className="p-0 text-primary font-black uppercase tracking-widest text-xs group-hover:translate-x-2 transition-transform h-auto mt-6">
+                    Read Guide <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
       <footer className="bg-primary text-primary-foreground pt-24 pb-12 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-4 gap-16 mb-20">
           <div className="lg:col-span-2 space-y-8">

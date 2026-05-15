@@ -70,5 +70,61 @@ export const BLOG_POSTS = [
     date: 'Feb 05, 2025', 
     image: 'https://picsum.photos/seed/blog-vs/800/500',
     category: 'Market Trends'
+  },
+  {
+    slug: 'legal-documentation-needed-for-property-karachi',
+    title: 'Legal Documentation Needed for Property Purchase in Karachi',
+    excerpt: 'Avoid legal pitfalls by ensuring you have all necessary paperwork verified before closing your Karachi property deal.',
+    date: 'Feb 01, 2025',
+    image: 'https://picsum.photos/seed/blog-legal/800/500',
+    category: 'Legal Advice'
+  },
+  {
+    slug: '7-common-mistakes-to-avoid-buying-house',
+    title: '7 Common Mistakes to Avoid When Buying a House',
+    excerpt: 'Don\'t let emotional decisions cloud your investment. Learn the top 7 mistakes first-time buyers make in Karachi.',
+    date: 'Jan 28, 2025',
+    image: 'https://picsum.photos/seed/blog-mistakes/800/500',
+    category: 'Tips'
+  },
+  {
+    slug: 'how-to-verify-property-ownership-dha-karachi',
+    title: 'How to Verify Property Ownership in DHA Karachi',
+    excerpt: 'A step-by-step walkthrough of the DHA verification process to ensure a secure and authentic transaction.',
+    date: 'Jan 25, 2025',
+    image: 'https://picsum.photos/seed/blog-verify/800/500',
+    category: 'Legal Advice'
+  },
+  {
+    slug: 'best-time-to-buy-property-karachi-2025',
+    title: 'Best Time to Buy Property in Karachi (2025 Market Trends)',
+    excerpt: 'Analyzing seasonal trends and economic indicators to pinpoint the optimal time for property acquisition.',
+    date: 'Jan 20, 2025',
+    image: 'https://picsum.photos/seed/blog-time/800/500',
+    category: 'Market Trends'
+  },
+  {
+    slug: 'rental-property-investment-tips-roi',
+    title: 'Rental Property Investment – Tips for Maximum ROI',
+    excerpt: 'Strategies for maximizing your rental yields in Karachi\'s high-demand residential and commercial sectors.',
+    date: 'Jan 15, 2025',
+    image: 'https://picsum.photos/seed/blog-rental/800/500',
+    category: 'Investment'
+  },
+  {
+    slug: 'how-to-get-mortgage-bank-loan-pakistan',
+    title: 'How to Get a Mortgage/Bank Loan for Property in Pakistan',
+    excerpt: 'Navigating the banking landscape in Pakistan to secure financing for your dream home or investment.',
+    date: 'Jan 10, 2025',
+    image: 'https://picsum.photos/seed/blog-loan/800/500',
+    category: 'Finance'
+  },
+  {
+    slug: 'future-developments-dha-karachi-2030',
+    title: 'Future Developments in DHA Karachi (2025-2030)',
+    excerpt: 'A visionary look at the upcoming mega-projects and infrastructure enhancements shaping DHA Karachi\'s future.',
+    date: 'Jan 05, 2025',
+    image: 'https://picsum.photos/seed/blog-future/800/500',
+    category: 'Future Projects'
   }
 ];
