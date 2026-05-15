@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -39,9 +38,11 @@ export const Footer = () => {
       </div>
       <div className="max-w-7xl mx-auto pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-black uppercase tracking-[0.3em] opacity-40">
         <span>© 2025 STN ESTATE (KARACHI). ALL RIGHTS RESERVED.</span>
-        <div className="flex gap-10">
+        <div className="flex flex-wrap justify-center gap-6 md:gap-10">
           <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
           <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+          <Link href="/disclaimer" className="hover:text-white transition-colors">Disclaimer</Link>
+          <Link href="/refund" className="hover:text-white transition-colors">Refund Policy</Link>
         </div>
       </div>
     </footer>
