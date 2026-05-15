@@ -66,7 +66,6 @@ export default function ContactPage() {
 
             <div className="grid sm:grid-cols-2 gap-8">
               <ContactInfo icon={Phone} title="Karachi Support" detail="+92 342 3200070" sub="24/7 Priority Line" />
-              <ContactInfo icon={Mail} title="Email Us" detail="office@stnestate.pk" sub="Karachi Response Team" />
               <ContactInfo icon={MapPin} title="DHA Headquarters" detail="DHA Phase 6, Karachi" sub="Visit our lounge" />
               <ContactInfo icon={Clock} title="Business Hours" detail="09:00 - 21:00" sub="Mon - Sat" />
             </div>

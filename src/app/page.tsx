@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -247,7 +248,6 @@ export default function HomePage() {
             <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary">Inquiries</h4>
             <div className="space-y-4">
               <p className="text-3xl font-black tracking-tighter">+92 342 3200070</p>
-              <p className="text-sm font-bold opacity-60">office@stnestate.pk</p>
             </div>
           </div>
         </div>
