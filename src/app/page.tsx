@@ -347,6 +347,21 @@ function PropertyCard({ property, isFavorite, onToggleFav }: { property: any, is
           <h3 className="text-xl font-black font-headline text-white group-hover:text-secondary transition-colors line-clamp-1">{property.title}</h3>
           <p className="text-white/50 flex items-center text-[10px] font-bold uppercase tracking-widest"><MapPin className="w-3 h-3 mr-2 text-secondary" /> {property.location}</p>
         </div>
+        
+        {/* Rating Section */}
+        <div className="flex items-center gap-1 group/rating">
+          <div className="flex items-center gap-0.5">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star 
+                key={i} 
+                className={`w-4 h-4 transition-all duration-300 ${i < Math.floor(property.rating) ? 'fill-secondary text-secondary group-hover/rating:scale-110 group-hover/rating:drop-shadow-[0_0_5px_rgba(212,175,55,0.5)]' : 'text-white/20'}`} 
+              />
+            ))}
+          </div>
+          <span className="text-sm font-black text-white ml-2">{property.rating}</span>
+          <span className="text-[10px] text-white/40 font-bold ml-1">({property.reviews} reviews)</span>
+        </div>
+
         <div className="flex justify-between items-center pt-4 border-t border-white/5 text-[9px] font-black uppercase tracking-[0.2em] text-white/40">
           <div className="flex items-center gap-2"><Home className="w-3.5 h-3.5 text-secondary" /> {property.beds} Bed</div>
           <div className="flex items-center gap-2"><Building2 className="w-3.5 h-3.5 text-secondary" /> {property.baths} Bath</div>

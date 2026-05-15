@@ -19,7 +19,8 @@ import {
   Heart, 
   Home, 
   X,
-  Check
+  Check,
+  Star
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -243,6 +244,21 @@ function PropertyItem({ property }: { property: Property }) {
             <h3 className="text-xl font-black font-headline group-hover:text-primary transition-colors line-clamp-1">{property.title}</h3>
             <p className="text-muted-foreground flex items-center text-xs font-bold uppercase tracking-widest"><MapPin className="w-4 h-4 mr-1 text-primary" /> {property.location}</p>
           </div>
+          
+          {/* Rating Section */}
+          <div className="flex items-center gap-1 group/rating">
+            <div className="flex items-center gap-0.5">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star 
+                  key={i} 
+                  className={`w-4 h-4 transition-all duration-300 ${i < Math.floor(property.rating) ? 'fill-accent text-accent group-hover/rating:scale-110 group-hover/rating:drop-shadow-[0_0_5px_rgba(212,175,55,0.5)]' : 'text-muted'}`} 
+                />
+              ))}
+            </div>
+            <span className="text-sm font-black text-foreground ml-2">{property.rating}</span>
+            <span className="text-[10px] text-muted-foreground font-bold ml-1">({property.reviews} reviews)</span>
+          </div>
+
           <div className="flex gap-6 pt-4 border-t border-primary/5 text-xs font-black uppercase tracking-[0.1em] text-muted-foreground">
             <div className="flex items-center gap-1"><Home className="w-4 h-4 text-primary" /> {property.beds}B</div>
             <div className="flex items-center gap-1"><X className="w-4 h-4 text-primary" /> {property.baths}B</div>
