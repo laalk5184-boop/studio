@@ -127,7 +127,7 @@ export default function HomePage() {
         <div className="absolute inset-0 z-0">
           <Image 
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920" 
-            alt="Karachi Mansion" 
+            alt="Karachi Mansion 2026" 
             fill 
             className="object-cover hero-zoom brightness-[0.7] grayscale-[0.1]"
             priority
@@ -155,31 +155,30 @@ export default function HomePage() {
           <div className="reveal">
             <Badge className="bg-secondary/20 text-secondary border-secondary/20 px-6 py-1.5 rounded-full uppercase tracking-[0.3em] font-black text-[9px] mb-8">
               <Sparkles className="w-3 h-3 mr-2 animate-pulse" />
-              Karachi's Elite Property Hub
+              Karachi's 2026 Property Intelligence
             </Badge>
           </div>
           <h1 className="reveal text-6xl md:text-8xl lg:text-9xl font-black font-headline leading-[0.9] tracking-tighter text-white">
-            Elite <br />
-            <TypingEffect words={['Karachi Living', 'DHA Estates', 'Clifton Luxury', 'Safe Returns']} />
+            Future <br />
+            <TypingEffect words={['Karachi 2026', 'DHA Elite', 'Smart Investing', '2026 ROI']} />
           </h1>
           
           <div className="reveal glass max-w-4xl mx-auto p-2 rounded-[2.5rem] flex flex-col md:flex-row gap-2 shadow-2xl mt-12 border-white/10">
             <div className="flex-[1.5] flex items-center px-6 bg-white/10 rounded-[2rem]">
               <MapPin className="text-secondary w-5 h-5 mr-4" />
-              <Input placeholder="Search Karachi (DHA, Bahria)..." className="border-none bg-transparent focus-visible:ring-0 text-lg h-16 placeholder:text-white/50 text-white" />
+              <Input placeholder="Search 2026 Inventory (DHA, Bahria)..." className="border-none bg-transparent focus-visible:ring-0 text-lg h-16 placeholder:text-white/50 text-white" />
             </div>
             <div className="flex-1 flex items-center px-6 bg-white/10 rounded-[2rem]">
               <Home className="text-secondary w-5 h-5 mr-4" />
               <select className="bg-transparent w-full text-lg h-16 focus:outline-none appearance-none cursor-pointer text-white font-bold">
-                <option className="bg-primary text-white">Luxury Villa</option>
-                <option className="bg-primary text-white">Apartment</option>
-                <option className="bg-primary text-white">Plot</option>
+                <option className="bg-primary text-white">2026 Villas</option>
+                <option className="bg-primary text-white">Apartments</option>
                 <option className="bg-primary text-white">Commercial</option>
               </select>
             </div>
             <Link href="/marketplace" className="w-full md:w-auto">
               <Button size="lg" className="w-full h-16 px-12 bg-secondary text-secondary-foreground font-black rounded-[2rem] text-lg hover:scale-95 transition-all shadow-xl shadow-secondary/30">
-                Contact Now
+                Explore 2026
               </Button>
             </Link>
           </div>
@@ -190,12 +189,12 @@ export default function HomePage() {
       <section className="py-24 px-6 max-w-7xl mx-auto space-y-16">
         <div className="reveal flex flex-col md:flex-row justify-between items-end gap-8">
           <div className="space-y-4">
-            <h2 className="text-4xl md:text-6xl font-black font-headline tracking-tighter">Karachi <span className="gradient-gold">Exclusives</span></h2>
-            <p className="text-muted-foreground text-lg max-w-xl">Hand-picked premium listings from Karachi's most prestigious sectors.</p>
+            <h2 className="text-4xl md:text-6xl font-black font-headline tracking-tighter">Karachi <span className="gradient-gold">2026 Exclusives</span></h2>
+            <p className="text-muted-foreground text-lg max-w-xl">Hand-picked 2026 premium listings from Karachi's most prestigious sectors.</p>
           </div>
           <Link href="/marketplace">
             <Button variant="outline" className="rounded-full h-12 px-8 border-primary/20 hover:border-primary group">
-              Explore All <ArrowUpRight className="ml-2 w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              View All 2026 <ArrowUpRight className="ml-2 w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             </Button>
           </Link>
         </div>
@@ -212,23 +211,10 @@ export default function HomePage() {
       {/* Services */}
       <section className="py-24 bg-muted/30 px-6">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="reveal"><ServiceCard title="DHA Acquisition" icon={ShieldCheck} description="Seamless procurement of high-yield properties in DHA Phase 1-8." /></div>
-          <div className="reveal"><ServiceCard title="Bahria Experts" icon={TrendingUp} description="Strategic precinct analysis for high-growth areas in Bahria Karachi." /></div>
-          <div className="reveal"><ServiceCard title="Emaar Luxury" icon={Gem} description="Premium waterfront residency management for elite clients." /></div>
-          <div className="reveal"><ServiceCard title="Property Valuations" icon={Building2} description="Data-backed appraisals for Karachi's most volatile sectors." /></div>
-        </div>
-      </section>
-
-      {/* Trust Stats */}
-      <section className="py-32 bg-primary text-primary-foreground overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[120px] -mr-64 -mt-64" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6">
-          <div className="reveal mb-24"><TrustCounters /></div>
-          <div className="grid md:grid-cols-3 gap-16">
-            <TrustItem icon={ShieldCheck} title="Verified Integrity" desc="100% legal document audit for every single Karachi property in our portfolio." />
-            <TrustItem icon={TrendingUp} title="Market Mastery" desc="Exclusive real-time pricing analysis for Karachi's prime investment corridors." />
-            <TrustItem icon={Users} title="Dedicated Concierge" desc="Personalized portfolio management from Karachi's top 1% realtors." />
-          </div>
+          <div className="reveal"><ServiceCard title="2026 DHA Strategy" icon={ShieldCheck} description="Expert procurement for 2026 high-yield properties in DHA Phases." /></div>
+          <div className="reveal"><ServiceCard title="2026 Bahria ROI" icon={TrendingUp} description="Strategic 2026 precinct analysis for high-growth zones." /></div>
+          <div className="reveal"><ServiceCard title="Emaar 2026 Elite" icon={Gem} description="Premium 2026 waterfront residency management." /></div>
+          <div className="reveal"><ServiceCard title="Digital Valuations" icon={Building2} description="Data-backed 2026 appraisals for volatile prime sectors." /></div>
         </div>
       </section>
 
@@ -236,12 +222,12 @@ export default function HomePage() {
       <section className="py-24 px-6 max-w-7xl mx-auto space-y-16">
         <div className="reveal flex flex-col md:flex-row justify-between items-end gap-8 text-center md:text-left">
           <div className="space-y-4">
-            <h2 className="text-4xl md:text-6xl font-black font-headline tracking-tighter">Latest <span className="gradient-gold">Articles</span></h2>
-            <p className="text-muted-foreground text-lg max-w-xl italic">Expert insights for buying and selling property in DHA Karachi from STN Estate.</p>
+            <h2 className="text-4xl md:text-6xl font-black font-headline tracking-tighter italic">Latest <span className="gradient-gold">Articles</span></h2>
+            <p className="text-muted-foreground text-lg max-w-xl italic">2026 Expert insights for property in DHA Karachi from STN Estate.</p>
           </div>
           <Link href="/blog">
             <Button variant="outline" className="rounded-full h-12 px-8 border-primary/20 hover:border-primary group">
-              View All Articles <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
+              View 2026 Guides <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
             </Button>
           </Link>
         </div>
@@ -265,7 +251,7 @@ export default function HomePage() {
                   <h3 className="text-2xl font-black font-headline tracking-tighter group-hover:text-primary transition-colors leading-tight">{post.title}</h3>
                   <p className="text-muted-foreground font-medium line-clamp-3 flex-1">{post.excerpt}</p>
                   <Button variant="link" className="p-0 text-primary font-black uppercase tracking-widest text-xs group-hover:translate-x-2 transition-transform h-auto mt-6">
-                    Read Article <ArrowRight className="w-4 h-4 ml-2" />
+                    Read 2026 Guide <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
               </Card>
@@ -292,7 +278,7 @@ function PropertyCard({ property, isFavorite, onToggleFav }: { property: any, is
           loading="lazy"
         />
         <div className="absolute top-4 left-4 flex gap-2">
-          {property.featured && <Badge className="bg-secondary text-secondary-foreground font-black text-[9px] uppercase tracking-widest px-3 py-0.5">Elite</Badge>}
+          {property.featured && <Badge className="bg-secondary text-secondary-foreground font-black text-[9px] uppercase tracking-widest px-3 py-0.5">2026 Elite</Badge>}
         </div>
         <button 
           onClick={(e) => { e.preventDefault(); onToggleFav(); }} 
@@ -320,7 +306,6 @@ function PropertyCard({ property, isFavorite, onToggleFav }: { property: any, is
             ))}
           </div>
           <span className="text-sm font-black text-white ml-2">{property.rating}</span>
-          <span className="text-[10px] text-white/40 font-bold ml-1">({property.reviews} reviews)</span>
         </div>
 
         <div className="flex justify-between items-center pt-4 border-t border-white/5 text-[9px] font-black uppercase tracking-[0.2em] text-white/40">
@@ -331,7 +316,7 @@ function PropertyCard({ property, isFavorite, onToggleFav }: { property: any, is
         <div className="grid grid-cols-2 gap-2">
            <Link href={`/property/${property.id}`} className="col-span-1">
             <Button variant="outline" className="w-full h-12 border-white/10 hover:bg-secondary hover:text-secondary-foreground text-white font-black rounded-xl text-[10px] uppercase tracking-widest">
-              Details
+              2026 Details
             </Button>
           </Link>
           <Button className="col-span-1 h-12 bg-secondary text-background font-black rounded-xl text-[10px] uppercase tracking-widest">
@@ -340,17 +325,5 @@ function PropertyCard({ property, isFavorite, onToggleFav }: { property: any, is
         </div>
       </CardContent>
     </Card>
-  );
-}
-
-function TrustItem({ icon: Icon, title, desc }: { icon: any, title: string, desc: string }) {
-  return (
-    <div className="text-center space-y-4">
-      <div className="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-        <Icon className="w-8 h-8 text-secondary" />
-      </div>
-      <h4 className="text-2xl font-black font-headline text-white">{title}</h4>
-      <p className="text-primary-foreground/50 text-sm leading-relaxed max-w-[250px] mx-auto">{desc}</p>
-    </div>
   );
 }

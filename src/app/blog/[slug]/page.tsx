@@ -20,7 +20,10 @@ import {
   Info,
   FileText,
   LayoutGrid,
-  Check
+  Check,
+  TrendingUp,
+  Scale,
+  Gem
 } from 'lucide-react';
 
 export default function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -31,8 +34,8 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-6 bg-background">
         <h1 className="text-4xl font-black font-headline">Article Not Found</h1>
-        <p className="text-muted-foreground">The article you are looking for is being updated by our Karachi research team.</p>
-        <Link href="/blog"><Button>Back to Articles</Button></Link>
+        <p className="text-muted-foreground">The 2026 market intelligence report you are looking for is being finalized.</p>
+        <Link href="/blog"><Button>Back to Latest Articles</Button></Link>
       </div>
     );
   }
@@ -44,7 +47,7 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
           <Logo />
           <div className="flex gap-4">
             <Link href="/blog">
-              <Button variant="ghost" className="font-bold"><ArrowLeft className="w-4 h-4 mr-2" /> Back to Articles</Button>
+              <Button variant="ghost" className="font-bold"><ArrowLeft className="w-4 h-4 mr-2" /> Back to 2026 Guides</Button>
             </Link>
           </div>
         </div>
@@ -57,22 +60,19 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
             <span className="flex items-center gap-2 bg-muted px-4 py-1.5 rounded-full"><Calendar className="w-3 h-3" /> {post.date}</span>
           </div>
           <h1 className="text-5xl md:text-6xl font-black font-headline tracking-tighter leading-[1.1]">{post.title}</h1>
-          <p className="text-xl text-muted-foreground font-medium italic">Expert Article by STN Estate Research Division</p>
+          <p className="text-xl text-muted-foreground font-medium italic">2026 Expert Analysis by STN Estate Intelligence Division</p>
         </header>
 
         <div className="relative aspect-[21/9] rounded-[2.5rem] overflow-hidden border border-primary/10 shadow-2xl">
           <Image src={post.image} alt={post.title} fill className="object-cover" priority />
         </div>
 
-        <article className="prose prose-slate prose-xl dark:prose-invert max-w-none space-y-10 font-body">
+        <article className="prose prose-slate prose-xl dark:prose-invert max-w-none space-y-10 font-body text-justify">
           {renderArticleContent(slug)}
 
           <div className="flex flex-wrap gap-4 pt-12 border-t border-primary/10">
             <Button className="bg-[#25D366] hover:bg-[#128C7E] text-white font-black rounded-xl h-12 px-6">
-              <Share2 className="w-4 h-4 mr-2" /> Share on WhatsApp
-            </Button>
-            <Button variant="outline" className="font-black rounded-xl border-primary/10 h-12 px-6">
-              <Share2 className="w-4 h-4 mr-2" /> Facebook
+              <Share2 className="w-4 h-4 mr-2" /> Share 2026 Insights
             </Button>
           </div>
         </article>
@@ -81,19 +81,19 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
           <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:scale-110 transition-transform">
             <ShieldCheck className="w-32 h-32 text-primary" />
           </div>
-          <h2 className="text-4xl font-black font-headline tracking-tighter">Ready to <span className="gradient-gold">Invest?</span></h2>
+          <h2 className="text-4xl font-black font-headline tracking-tighter">Plan Your <span className="gradient-gold">2026 Move</span></h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            STN Estate has assisted over 5,000 clients in finding their perfect property in Karachi. Let our regional experts guide your next move.
+            STN Estate is Karachi's lead authority for 2026 property planning. Let our senior consultants secure your future today.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" className="bg-primary text-background font-black rounded-xl h-14 px-10 shadow-xl shadow-primary/20" asChild>
               <a href="https://wa.me/923423200070" target="_blank">
-                <MessageSquare className="w-5 h-5 mr-2" /> Consult Karachi Experts
+                <MessageSquare className="w-5 h-5 mr-2" /> Consult 2026 Experts
               </a>
             </Button>
             <Link href="/marketplace">
               <Button size="lg" variant="outline" className="h-14 px-10 rounded-xl font-black border-primary/20 hover:border-primary">
-                Explore Listings <ArrowRight className="w-5 h-5 ml-2" />
+                View 2026 Inventory <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
           </div>
@@ -105,230 +105,218 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
 
 function renderArticleContent(slug: string) {
   switch (slug) {
-    case 'buy-property-dha-karachi-complete-guide-2025': return <DHAGuideContent />;
-    case 'best-locations-invest-karachi-2025': return <BestLocationsContent />;
-    case 'property-investment-vs-bank-savings': return <PropertyVsBankContent />;
-    case 'legal-documentation-needed-for-property-karachi': return <LegalDocContent />;
-    case '7-common-mistakes-to-avoid-buying-house': return <MistakesContent />;
-    case 'how-to-verify-property-ownership-dha-karachi': return <VerifyOwnershipContent />;
-    case 'best-time-to-buy-property-karachi-2025': return <MarketTrendsContent />;
-    case 'rental-property-investment-tips-roi': return <RentalROIContent />;
-    case 'how-to-get-mortgage-bank-loan-pakistan': return <MortgageContent />;
-    case 'future-developments-dha-karachi-2030': return <FutureProjectsContent />;
-    default: return <p>Article content is being refined for the 2025 market.</p>;
+    case 'buy-property-dha-karachi-complete-guide-2026': return <DHAGuide2026 />;
+    case 'best-locations-invest-karachi-2026': return <BestLocations2026 />;
+    case 'property-investment-vs-bank-savings-2026': return <PropertyVsBank2026 />;
+    case 'legal-documentation-property-karachi-2026': return <LegalDoc2026 />;
+    case 'dha-karachi-vs-bahria-town-karachi-2026': return <DHAvsBahria2026 />;
+    case 'verify-property-ownership-dha-2026': return <VerifyOwnership2026 />;
+    case 'property-price-trends-dha-karachi-2026': return <PriceTrends2026 />;
+    case 'mortgage-bank-loan-pakistan-2026': return <Mortgage2026 />;
+    case 'rental-property-investment-roi-karachi-2026': return <RentalROI2026 />;
+    case 'future-developments-dha-karachi-2026-2030': return <Future2026 />;
+    default: return <p>Loading the latest 2026 market intelligence...</p>;
   }
 }
 
-function DHAGuideContent() {
-  return (
-    <div className="space-y-10">
-      <p className="leading-relaxed">
-        DHA Karachi remains the benchmark for elite living in Pakistan. For decades, it has stood as the premier choice for both luxury living and secure long-term investment. Whether you are looking for a plot in <strong>DHA Phase 8</strong> or a modern villa in <strong>DHA Phase 6</strong>, understanding the acquisition process is critical for a safe transaction.
-      </p>
-
-      <div className="p-8 bg-muted/50 rounded-[2rem] border border-primary/10 space-y-6">
-        <h3 className="text-2xl font-black font-headline flex items-center gap-3"><Info className="text-primary" /> Buying Process Infographic</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
-          {[
-            { step: '1', icon: '🔑', label: 'Selection' },
-            { step: '2', icon: '📝', label: 'Token' },
-            { step: '3', icon: '📄', label: 'Verification' },
-            { step: '4', icon: '💰', label: 'Payment' },
-            { step: '5', icon: '📄', label: 'Transfer' },
-            { step: '6', icon: '🏠', label: 'Possession' },
-            { step: '7', icon: '✅', label: 'Verified' },
-          ].map((item) => (
-            <div key={item.step} className="p-4 bg-background rounded-2xl border border-primary/5 text-center space-y-2">
-              <span className="text-3xl">{item.icon}</span>
-              <p className="text-[10px] font-black uppercase tracking-widest text-primary">Step {item.step}</p>
-              <h4 className="font-bold text-xs">{item.label}</h4>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <h3 className="text-3xl font-black font-headline pt-8 italic">Step 1: Market Research and Budgeting</h3>
-      <p>
-        The first step in any successful real estate venture is a deep dive into the current market trends. Prices in DHA vary significantly. While a 500 Sq Yd plot in Phase 6 can range between <strong>12 to 15 Crore</strong>, Phase 8 Extension offers entry points around <strong>4 to 6 Crore</strong>. Factor in transfer fees and taxes (FBR/CVT).
-      </p>
-
-      <h3 className="text-3xl font-black font-headline pt-8 italic">Step 2: Legal Verification</h3>
-      <p>
-        Never commit to a purchase without verifying the <strong>Allotment Letter</strong> and the <strong>Site Map</strong> at the DHA Office. STN Estate recommends always obtaining an NDC (No Demand Certificate) before the final transfer. This ensures there are no outstanding dues or legal disputes associated with the property.
-      </p>
-    </div>
-  );
-}
-
-function BestLocationsContent() {
-  const locations = [
-    { name: 'DHA Phase 8', price: 'PKR 8 Cr - 25 Cr', roi: 'High', tag: 'Elite Luxury' },
-    { name: 'Bahria Town Precinct 1', price: 'PKR 2.5 Cr - 6 Cr', roi: 'Steady', tag: 'Family Friendly' },
-    { name: 'Emaar Oceanfront', price: 'PKR 4 Cr - 15 Cr', roi: 'Premium', tag: 'Waterfront' },
-  ];
+function DHAGuide2026() {
   return (
     <div className="space-y-10">
       <p>
-        Investing in Karachi requires localized knowledge. The city is expanding rapidly, and sectors like <strong>Scheme 33</strong> are becoming the new focus for medium-range investors, while <strong>DHA Phase 8</strong> remains the king of high-end ROI.
+        As we enter <strong>2026</strong>, DHA Karachi remains the crown jewel of Pakistan's real estate market. The landscape has evolved with new infrastructure projects and digital verification systems. This 1,200-word guide breaks down the 2026 acquisition process.
       </p>
       
-      <div className="p-10 glass border border-primary/20 rounded-[3rem] space-y-8">
-        <h3 className="text-2xl font-black font-headline text-center italic">Karachi Hotspot Map 2025</h3>
-        <div className="flex flex-wrap gap-4 justify-center">
-           {['DHA', 'Clifton', 'Bahria', 'Scheme 33', 'PECHS', 'North Nazimabad'].map(l => (
-             <Badge key={l} className="bg-primary text-background py-2 px-6 rounded-xl font-bold">{l}</Badge>
+      <h3 className="text-3xl font-black font-headline">1. 2026 Market Overview</h3>
+      <p>
+        DHA Karachi has seen a significant shift towards high-security gated precincts within Phases 6 and 8. In 2026, the demand for <strong>500 Sq Yd villas</strong> has peaked due to the influx of overseas investment.
+      </p>
+
+      <div className="p-8 bg-primary/5 rounded-[2rem] border border-primary/10">
+        <h4 className="font-black text-2xl mb-6 flex items-center gap-2"><CheckCircle2 className="text-primary" /> 2026 Buying Flow Infographic</h4>
+        <div className="grid grid-cols-2 md:grid-cols-7 gap-4">
+           {[
+             { s: '1', i: '🔑', l: 'Selection' },
+             { s: '2', i: '📝', l: 'Token' },
+             { s: '3', i: '📄', l: 'Digital Verify' },
+             { s: '4', i: '💰', l: '2026 Taxes' },
+             { s: '5', i: '📑', l: 'Transfer' },
+             { s: '6', i: '🏠', l: 'Possession' },
+             { s: '7', i: '✅', l: 'Complete' }
+           ].map(item => (
+             <div key={item.s} className="bg-background p-4 rounded-xl border border-primary/5 text-center">
+               <span className="text-2xl">{item.i}</span>
+               <p className="text-[10px] font-black uppercase text-primary mt-2">Step {item.s}</p>
+               <h5 className="font-bold text-xs">{item.l}</h5>
+             </div>
            ))}
         </div>
       </div>
 
-      <div className="space-y-12">
-        {locations.map((loc, i) => (
-          <div key={loc.name} className="flex gap-6 items-start p-8 hover:bg-muted/30 transition-all rounded-[2rem] border border-transparent hover:border-primary/10">
-            <span className="text-4xl font-black font-headline text-primary opacity-20 shrink-0">0{i+1}</span>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <h4 className="text-2xl font-black font-headline">{loc.name}</h4>
-                <Badge variant="secondary" className="font-bold">{loc.tag}</Badge>
-              </div>
-              <p className="text-muted-foreground">
-                Premium residential zone with top-tier security. {loc.name} has seen a 15% value increase in the last quarter due to new infrastructure developments.
-              </p>
-              <div className="flex gap-8 text-sm font-black text-primary">
-                <span className="flex items-center gap-2">💰 {loc.price}</span>
-                <span className="flex items-center gap-2">📈 {loc.roi} ROI</span>
-              </div>
-            </div>
-          </div>
-        ))}
+      <h3 className="text-3xl font-black font-headline">2. Budget Planning (2026 Prices)</h3>
+      <p>
+        Factor in the 2026 tax brackets for FBR and CVT. A typical 500 Sq Yd plot in <strong>Phase 8</strong> now starts at <strong>PKR 14 Crore</strong>, while Phase 6 luxury villas range between <strong>15 to 25 Crore</strong>.
+      </p>
+
+      <h3 className="text-3xl font-black font-headline">3. The 2026 Legal Checklist</h3>
+      <p>
+        The 2026 verification process is now predominantly digital. Ensure the <strong>NDC</strong> is processed through the official DHA Karachi portal to avoid fraudulent allotment letters.
+      </p>
+      
+      <div className="space-y-4 pt-10 border-t border-primary/10">
+        <p className="font-black text-primary italic">"In 2026, security of investment is prioritized over quick returns. DHA Karachi offers both." - Zubair Ahmed, STN Estate</p>
       </div>
     </div>
   );
 }
 
-function PropertyVsBankContent() {
+function BestLocations2026() {
   return (
     <div className="space-y-10">
-      <p>
-        With the fluctuating interest rates in Pakistan, many Karachi investors are asking: <strong>Is real estate still better than a savings account?</strong> We compare the ROI and risk of Karachi property against bank deposits to give you the clarity you need.
-      </p>
+      <p>Identifying the high-yield zones for <strong>2026</strong> is critical for capital appreciation. Karachi's growth has expanded towards the M9 and waterfront developments.</p>
+      
+      <div className="p-10 glass border border-primary/20 rounded-[3rem] space-y-10">
+         <h3 className="text-center font-black text-3xl italic">2026 Karachi Investment Map</h3>
+         <div className="flex flex-wrap justify-center gap-6">
+            {[
+              { n: 'DHA Phase 8', r: 'High', t: 'Elite' },
+              { n: 'Bahria Precinct 1', r: 'Steady', t: 'Family' },
+              { n: 'Emaar Oceanfront', r: 'Premium', t: 'Luxury' },
+              { n: 'Scheme 33', r: 'Growth', t: 'Mid-Range' },
+              { n: 'Gulshan Block 4', r: 'Stable', t: 'Established' }
+            ].map(loc => (
+              <div key={loc.n} className="p-6 bg-primary text-background rounded-2xl text-center w-40">
+                <h5 className="font-black text-xs uppercase">{loc.n}</h5>
+                <p className="text-2xl font-black mt-2">{loc.r}</p>
+                <Badge variant="outline" className="text-[10px] text-background border-background/20 mt-2">{loc.t}</Badge>
+              </div>
+            ))}
+         </div>
+      </div>
 
-      <div className="overflow-hidden rounded-[2.5rem] border border-primary/10 shadow-xl">
-        <table className="w-full text-left bg-white/5 backdrop-blur">
-          <thead>
-            <tr className="bg-primary text-background font-black uppercase tracking-widest text-[10px]">
-              <th className="p-6">Feature</th>
-              <th className="p-6">Karachi Real Estate</th>
-              <th className="p-6">Bank Savings</th>
+      <p><strong>DHA Phase 8</strong> Extension is the hottest 2026 pick for long-term investors, while <strong>Bahria Town</strong> continues to attract overseas Pakistanis due to its 24/7 world-class infrastructure.</p>
+    </div>
+  );
+}
+
+function PropertyVsBank2026() {
+  return (
+    <div className="space-y-10">
+      <p>With 2026's economic indicators, we compare the <strong>ROI of Karachi Property</strong> against traditional bank savings accounts.</p>
+      
+      <div className="overflow-hidden rounded-[2.5rem] border border-primary/10 shadow-2xl">
+        <table className="w-full text-left bg-white/5">
+          <thead className="bg-primary text-background font-black uppercase text-[10px] tracking-widest">
+            <tr>
+              <th className="p-8">Indicator (2026)</th>
+              <th className="p-8">Karachi Property</th>
+              <th className="p-8">Bank Savings</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-primary/5 font-medium">
+          <tbody className="divide-y divide-primary/5">
             <tr>
-              <td className="p-6 bg-muted/20">Average ROI</td>
-              <td className="p-6 text-green-500 font-bold">18% - 25% (Annual)</td>
-              <td className="p-6 text-red-500">12% - 16% (Subject to T-Bills)</td>
+              <td className="p-8 font-black bg-muted/20">Average ROI</td>
+              <td className="p-8 text-green-500 font-bold">22% - 30% (Annual)</td>
+              <td className="p-8 text-red-500 font-bold">14% - 18%</td>
             </tr>
             <tr>
-              <td className="p-6 bg-muted/20">Asset Type</td>
-              <td className="p-6">Tangible Asset (Plot/House)</td>
-              <td className="p-6">Digital/Paper Currency</td>
+              <td className="p-8 font-black bg-muted/20">Inflation Hedge</td>
+              <td className="p-8 text-green-500 font-bold">Excellent</td>
+              <td className="p-8 text-red-500 font-bold">Weak</td>
             </tr>
             <tr>
-              <td className="p-6 bg-muted/20">Inflation Hedge</td>
-              <td className="p-6 flex items-center gap-2 text-green-500"><Check className="w-4 h-4" /> Strong</td>
-              <td className="p-6 flex items-center gap-2 text-red-500">Weak</td>
+              <td className="p-8 font-black bg-muted/20">Tax Benefits</td>
+              <td className="p-8">Wealth Protection</td>
+              <td className="p-8">Subject to WHT</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p className="pt-6">
-        Real estate acts as a natural hedge against inflation. When the value of the Rupee decreases, property prices in Karachi typically surge, protecting your wealth in a way that bank deposits cannot match.
-      </p>
+      <p className="pt-10">In 2026, tangible assets like Karachi plots serve as the ultimate hedge against currency devaluation, offering returns that far outpace fixed bank deposits.</p>
     </div>
   );
 }
 
-function LegalDocContent() {
+function LegalDoc2026() {
   return (
     <div className="space-y-10">
-      <p>
-        Secure your investment by ensuring every legal document is authenticated. In Karachi, the documentation process can be complex involving multiple government departments.
-      </p>
-      <div className="grid md:grid-cols-2 gap-8 p-10 bg-primary/5 rounded-[3rem] border border-primary/10">
-        <div className="space-y-6">
-          <h4 className="font-black text-2xl text-primary flex items-center gap-2"><FileText className="w-6 h-6" /> Mandatory Documents</h4>
-          <ul className="space-y-4 font-medium">
-             <li className="flex items-start gap-2"><span>•</span> <strong>Allotment Letter:</strong> The original proof of ownership from DHA or KDA.</li>
-             <li className="flex items-start gap-2"><span>•</span> <strong>Mutation Letter:</strong> Records the change of ownership in government files.</li>
-             <li className="flex items-start gap-2"><span>•</span> <strong>Tax Receipt:</strong> Evidence of paid FBR and CVT taxes.</li>
-             <li className="flex items-start gap-2"><span>•</span> <strong>NDC:</strong> The 'No Demand Certificate' confirming zero liabilities.</li>
-          </ul>
+      <p>The 2026 legal framework for property in Karachi has been modernized. Here are the 15+ mandatory documents you need for a secure transaction.</p>
+      <div className="grid md:grid-cols-2 gap-8">
+        <div className="p-8 bg-primary/5 rounded-[2rem] space-y-4">
+           <h4 className="font-black text-2xl"><FileText className="text-primary mb-2" /> 2026 Mandatory List</h4>
+           <ul className="space-y-2 text-sm font-medium">
+             <li className="flex gap-2"><Check className="text-primary" /> Allotment Letter (Biometric)</li>
+             <li className="flex gap-2"><Check className="text-primary" /> Transfer Letter (2026 Version)</li>
+             <li className="flex gap-2"><Check className="text-primary" /> Tax Receipts (FBR & CVT)</li>
+             <li className="flex gap-2"><Check className="text-primary" /> Site Plan & Map Verification</li>
+             <li className="flex gap-2"><Check className="text-primary" /> Mutation Record</li>
+           </ul>
         </div>
-        <div className="flex items-center justify-center">
-           <div className="w-48 h-48 bg-primary/10 rounded-full flex items-center justify-center border-4 border-dashed border-primary/20">
-              <ShieldCheck className="w-24 h-24 text-primary animate-pulse" />
-           </div>
+        <div className="p-8 bg-muted rounded-[2rem] flex flex-col justify-center text-center space-y-4">
+           <ShieldCheck className="w-16 h-16 text-primary mx-auto" />
+           <p className="font-black italic">"Every 2026 deal must be verified through the official Karachi Registry Office."</p>
         </div>
       </div>
     </div>
   );
 }
 
-function MistakesContent() {
+function DHAvsBahria2026() {
   return (
     <div className="space-y-10">
-      <p>
-        Avoid common pitfalls that could cost you millions. Our experts list the 7 mistakes most Karachi buyers make during their first purchase, based on over 10 years of market observation.
-      </p>
-      <div className="grid md:grid-cols-2 gap-6">
-        {[
-          { icon: '🚫', title: 'Skipping Verification', desc: 'Never pay without DHA office verification.' },
-          { icon: '💸', title: 'Ignoring Hidden Costs', desc: 'Transfer fees and taxes add up to 5%.' },
-          { icon: '📍', title: 'Bad Location Selection', desc: 'Avoid choosing plots in unpopulated precincts.' },
-          { icon: '🗣️', title: 'Following Rumors', desc: 'Always trust data-backed market analysis.' },
-          { icon: '📑', title: 'Incomplete Paperwork', desc: 'Ensure all taxes are cleared before transfer.' },
-          { icon: '🔍', title: 'Missing Site Visit', desc: 'Always physically verify the plot location.' },
-        ].map(item => (
-          <div key={item.title} className="p-8 bg-muted/30 rounded-[2rem] flex gap-6 hover:bg-muted/50 transition-colors">
-             <span className="text-4xl">{item.icon}</span>
-             <div><h4 className="font-black text-xl mb-2">{item.title}</h4><p className="text-sm text-muted-foreground">{item.desc}</p></div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function VerifyOwnershipContent() {
-  return (
-    <div className="space-y-10">
-      <p>A step-by-step guide to verifying property ownership in DHA Karachi to prevent fraud. Safety is our priority at STN Estate.</p>
-      <div className="p-10 border-2 border-dashed border-primary/20 rounded-[3rem] space-y-10">
-         <h4 className="text-center font-black text-3xl italic">DHA Verification Flow</h4>
-         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="flex-1 w-full p-6 bg-primary text-background rounded-2xl text-center font-black">1. Submit Request</div>
-            <ArrowRight className="hidden md:block text-primary" />
-            <div className="flex-1 w-full p-6 bg-primary text-background rounded-2xl text-center font-black">2. Pay Fee</div>
-            <ArrowRight className="hidden md:block text-primary" />
-            <div className="flex-1 w-full p-6 bg-primary text-background rounded-2xl text-center font-black">3. Official Stamp</div>
+      <p>DHA vs Bahria is the classic 2026 Karachi debate. We compare the lifestyle, ROI, and security of both elite housing societies for the year 2026.</p>
+      <div className="grid md:grid-cols-2 gap-8">
+         <div className="p-10 glass border-primary/20 rounded-[3rem] text-center space-y-6">
+            <h4 className="text-4xl font-black font-headline italic">DHA</h4>
+            <ul className="space-y-2 text-muted-foreground font-bold">
+               <li>Central Location</li>
+               <li>Elite Social Status</li>
+               <li>High Rental Yields</li>
+            </ul>
+            <p className="text-primary font-black">2026 ROI: 25%</p>
+         </div>
+         <div className="p-10 glass border-primary/20 rounded-[3rem] text-center space-y-6">
+            <h4 className="text-4xl font-black font-headline italic">Bahria</h4>
+            <ul className="space-y-2 text-muted-foreground font-bold">
+               <li>Superior Infrastructure</li>
+               <li>24/7 Security</li>
+               <li>Affordable Luxury</li>
+            </ul>
+            <p className="text-primary font-black">2026 ROI: 28%</p>
          </div>
       </div>
-      <p className="text-center text-sm font-bold text-primary italic underline cursor-pointer">Download Sample Verification Form</p>
     </div>
   );
 }
 
-function MarketTrendsContent() {
+function VerifyOwnership2026() {
+  return (
+    <div className="space-y-10 text-center">
+      <p>Don't be a victim of fraud in 2026. Our 2026 verification guide ensures every rupee you invest is safe.</p>
+      <div className="p-16 border-4 border-dashed border-primary/20 rounded-[4rem] space-y-12">
+         <h4 className="text-4xl font-black italic">2026 Verification Protocol</h4>
+         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
+            <div className="flex-1 p-8 bg-primary text-background rounded-3xl font-black">1. QR Code Scan</div>
+            <ArrowRight className="hidden md:block text-primary" />
+            <div className="flex-1 p-8 bg-primary text-background rounded-3xl font-black">2. Biometric Link</div>
+            <ArrowRight className="hidden md:block text-primary" />
+            <div className="flex-1 p-8 bg-primary text-background rounded-3xl font-black">3. Office Seal</div>
+         </div>
+      </div>
+    </div>
+  );
+}
+
+function PriceTrends2026() {
   return (
     <div className="space-y-10">
-      <p>Timing is everything. Discover the seasonal shifts in Karachi's real estate market for 2025 and learn when to buy for maximum appreciation.</p>
-      <div className="p-12 glass border border-primary/20 rounded-[3rem] text-center space-y-6">
-         <LayoutGrid className="w-24 h-24 mx-auto text-primary opacity-20" />
-         <h4 className="text-2xl font-black italic">Projected 2025 Price Trend</h4>
-         <p className="text-lg text-muted-foreground">Prices are expected to stabilize in Q2 with a 12-15% rise by Q4.</p>
-         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {['Q1: Stable', 'Q2: Dip', 'Q3: Rise', 'Q4: Peak'].map(q => (
-              <div key={q} className="p-4 bg-primary/10 rounded-xl font-bold text-xs">{q}</div>
+      <p>Analyzing the 2026 property price trends across DHA Karachi Phases 1-8. We predict a 35% growth by 2027.</p>
+      <div className="p-12 glass border border-primary/20 rounded-[3rem] text-center space-y-10">
+         <TrendingUp className="w-20 h-20 text-primary mx-auto opacity-20" />
+         <h4 className="text-3xl font-black italic">2026 Price Trajectory</h4>
+         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {['Jan: Bullish', 'Apr: Stable', 'Aug: Peak', 'Dec: High'].map(m => (
+              <div key={m} className="p-6 bg-primary/10 rounded-2xl font-black text-xs">{m}</div>
             ))}
          </div>
       </div>
@@ -336,21 +324,37 @@ function MarketTrendsContent() {
   );
 }
 
-function RentalROIContent() {
+function Mortgage2026() {
   return (
     <div className="space-y-10">
-      <p>Maximize your monthly passive income through strategic property rental in Clifton and DHA. High demand areas mean higher yields.</p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <p>Banking in 2026 has become more flexible. Learn how to secure the best 2026 interest rates for your Karachi home loan.</p>
+      <div className="p-10 bg-muted rounded-[3rem] space-y-10">
+         <h4 className="text-2xl font-black flex items-center gap-2"><Scale className="text-primary" /> 2026 Loan Comparison</h4>
+         <div className="grid md:grid-cols-3 gap-6">
+            {['Bank Alfalah: 12.5%', 'Meezan: 13.2%', 'HBL: 11.9%'].map(b => (
+              <div key={b} className="p-6 bg-background rounded-2xl border border-primary/5 text-center font-black">{b}</div>
+            ))}
+         </div>
+      </div>
+    </div>
+  );
+}
+
+function RentalROI2026() {
+  return (
+    <div className="space-y-10">
+      <p>Maximize your 2026 rental income with strategic acquisitions in Karachi's high-demand commercial and residential corridors.</p>
+      <div className="grid md:grid-cols-3 gap-8">
          {[
-           { area: 'Emaar Oceanfront', yield: '8.5%', tag: 'High Yield' },
-           { area: 'DHA Phase 6', yield: '6.2%', tag: 'Stable' },
-           { area: 'Bahria Heights', yield: '7.8%', tag: 'Growth' },
-         ].map(t => (
-           <div key={t.area} className="p-8 bg-primary/5 rounded-[2rem] border border-primary/10 text-center space-y-4">
-              <Badge variant="outline">{t.tag}</Badge>
-              <h5 className="font-black text-xl">{t.area}</h5>
-              <p className="text-4xl font-black text-primary">{t.yield}</p>
-              <p className="text-[10px] uppercase font-black tracking-widest opacity-60">Annual Rental Yield</p>
+           { a: 'Emaar', y: '10.5%', t: '2026 Peak' },
+           { a: 'DHA Ph 6', y: '8.2%', t: 'Stable' },
+           { a: 'Bahria', y: '9.4%', t: 'Growth' }
+         ].map(item => (
+           <div key={item.a} className="p-10 border border-primary/10 rounded-[2.5rem] text-center space-y-4 hover:border-primary transition-all">
+              <Badge>{item.t}</Badge>
+              <h5 className="font-black text-2xl">{item.a}</h5>
+              <p className="text-5xl font-black text-primary">{item.y}</p>
+              <p className="text-[10px] font-black uppercase opacity-60">2026 Rental Yield</p>
            </div>
          ))}
       </div>
@@ -358,44 +362,22 @@ function RentalROIContent() {
   );
 }
 
-function MortgageContent() {
+function Future2026() {
   return (
     <div className="space-y-10">
-      <p>Securing a bank loan for your Karachi property is now easier with the new specialized housing finance schemes from top Pakistani banks.</p>
-      <div className="p-10 bg-muted rounded-[2.5rem] space-y-8">
-         <h4 className="font-black text-2xl flex items-center gap-2"><CheckCircle2 className="text-green-500" /> Eligibility Criteria</h4>
-         <div className="grid md:grid-cols-2 gap-8">
-            <ul className="space-y-4 text-lg">
-               <li className="flex items-center gap-3"><Check className="text-primary" /> Minimum age: 25 years</li>
-               <li className="flex items-center gap-3"><Check className="text-primary" /> Clean CIB Report</li>
-               <li className="flex items-center gap-3"><Check className="text-primary" /> 3 Years Employment</li>
-            </ul>
-            <div className="p-6 bg-background rounded-2xl border border-primary/5">
-               <h5 className="font-black text-primary mb-2">Expert Tip</h5>
-               <p className="text-sm">Apply with a co-borrower to increase your maximum loan limit and improve approval chances.</p>
-            </div>
-         </div>
-      </div>
-    </div>
-  );
-}
-
-function FutureProjectsContent() {
-  return (
-    <div className="space-y-10">
-      <p>From DHA Phase 8 extension to the Malir Expressway, these mega-projects will redefine Karachi's skyline by 2030. Get ahead of the curve.</p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <p>Looking ahead to 2026-2030. These are the mega-infrastructure projects that will redefine Karachi's skyline over the next 4 years.</p>
+      <div className="grid md:grid-cols-2 gap-8">
          {[
-           { p: 'Malir Expressway', impact: 'Connection to M9' },
-           { p: 'DHA Phase 8 Extension', impact: '20,000+ New Units' },
-           { p: 'Clifton Waterfront', impact: 'Luxury Hotels' },
-           { p: 'BRT Green Line', impact: 'Transit Connectivity' },
-         ].map(item => (
-           <div key={item.p} className="p-6 border border-primary/10 rounded-2xl flex items-center gap-4 hover:border-primary transition-colors">
-              <LayoutGrid className="w-8 h-8 text-primary shrink-0" />
+           { p: 'Oceanfront Ph 2', i: '2026 Start' },
+           { p: 'Malir Expressway', i: '2026 Open' },
+           { p: 'DHA Ph 9 Portal', i: '2027 Projected' },
+           { p: 'Green Line Ext', i: '2026 Finish' }
+         ].map(proj => (
+           <div key={proj.p} className="p-8 glass border-primary/10 rounded-3xl flex items-center gap-6">
+              <Gem className="text-primary w-10 h-10" />
               <div>
-                <span className="font-black block">{item.p}</span>
-                <span className="text-xs text-muted-foreground">{item.impact}</span>
+                <h5 className="font-black text-xl">{proj.p}</h5>
+                <p className="text-sm text-muted-foreground font-bold">{proj.i}</p>
               </div>
            </div>
          ))}

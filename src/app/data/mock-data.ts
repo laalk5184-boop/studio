@@ -50,83 +50,83 @@ export const AGENTS = [
 
 export const BLOG_POSTS = [
   { 
-    slug: 'buy-property-dha-karachi-complete-guide-2025', 
-    title: 'How to Buy Property in DHA Karachi – Complete Guide 2025', 
-    excerpt: 'A comprehensive 7-step guide to navigating the legal and financial landscape of DHA Karachi property acquisition.', 
-    date: 'Feb 15, 2025', 
-    image: 'https://picsum.photos/seed/blog-dha/800/500',
-    category: 'Legal Advice'
+    slug: 'buy-property-dha-karachi-complete-guide-2026', 
+    title: 'How to Buy Property in DHA Karachi – Complete Guide 2026', 
+    excerpt: 'Navigate the 2026 legal and financial landscape of DHA Karachi property acquisition with our expert guide.', 
+    date: 'Jan 10, 2026', 
+    image: 'https://picsum.photos/seed/blog-dha-2026/800/500',
+    category: 'Legal Updates'
   },
   { 
-    slug: 'best-locations-invest-karachi-2025', 
-    title: 'Top 10 Best Locations to Invest in Karachi 2025', 
-    excerpt: 'Detailed analysis of the high-ROI zones in Karachi, from DHA Phase 8 to the burgeoning Bahria Town precincts.', 
-    date: 'Feb 10, 2025', 
-    image: 'https://picsum.photos/seed/blog-invest/800/500',
-    category: 'Investment'
+    slug: 'best-locations-invest-karachi-2026', 
+    title: 'Top 10 Best Locations to Invest in Karachi for 2026', 
+    excerpt: 'Detailed analysis of high-ROI zones in Karachi for 2026, from DHA Phase 8 to Scheme 33.', 
+    date: 'Jan 15, 2026', 
+    image: 'https://picsum.photos/seed/blog-invest-2026/800/500',
+    category: 'Market Trends'
   },
   { 
-    slug: 'property-investment-vs-bank-savings', 
-    title: 'Property Investment vs Bank Savings – Which is Better?', 
-    excerpt: 'Comparing long-term returns, tax benefits, and risk profiles of real estate vs traditional bank savings in Pakistan.', 
-    date: 'Feb 05, 2025', 
-    image: 'https://picsum.photos/seed/blog-vs/800/500',
+    slug: 'property-investment-vs-bank-savings-2026', 
+    title: 'Property Investment vs Bank Savings – 2026 Comparison', 
+    excerpt: 'Comparing 2026 long-term returns, tax benefits, and risk profiles of real estate vs bank savings in Pakistan.', 
+    date: 'Jan 20, 2026', 
+    image: 'https://picsum.photos/seed/blog-vs-2026/800/500',
     category: 'Market Trends'
   },
   {
-    slug: 'legal-documentation-needed-for-property-karachi',
-    title: 'Legal Documentation Needed for Property Purchase in Karachi',
-    excerpt: 'Avoid legal pitfalls by ensuring you have all necessary paperwork verified before closing your Karachi property deal.',
-    date: 'Feb 01, 2025',
-    image: 'https://picsum.photos/seed/blog-legal/800/500',
-    category: 'Legal Advice'
+    slug: 'legal-documentation-property-karachi-2026',
+    title: 'Legal Documentation Needed for Property Purchase in Karachi 2026',
+    excerpt: 'Essential 2026 paperwork verified list for closing your Karachi property deal securely.',
+    date: 'Jan 25, 2026',
+    image: 'https://picsum.photos/seed/blog-legal-2026/800/500',
+    category: 'Legal Updates'
   },
   {
-    slug: '7-common-mistakes-to-avoid-buying-house',
-    title: '7 Common Mistakes to Avoid When Buying a House',
-    excerpt: 'Don\'t let emotional decisions cloud your investment. Learn the top 7 mistakes first-time buyers make in Karachi.',
-    date: 'Jan 28, 2025',
-    image: 'https://picsum.photos/seed/blog-mistakes/800/500',
-    category: 'Tips'
+    slug: 'dha-karachi-vs-bahria-town-karachi-2026',
+    title: 'DHA Karachi vs Bahria Town Karachi – 2026 Comparison',
+    excerpt: 'The ultimate 2026 showdown between Karachi\'s top two luxury housing societies.',
+    date: 'Feb 01, 2026',
+    image: 'https://picsum.photos/seed/blog-vs-db-2026/800/500',
+    category: 'Investment Guides'
   },
   {
-    slug: 'how-to-verify-property-ownership-dha-karachi',
-    title: 'How to Verify Property Ownership in DHA Karachi',
-    excerpt: 'A step-by-step walkthrough of the DHA verification process to ensure a secure and authentic transaction.',
-    date: 'Jan 25, 2025',
-    image: 'https://picsum.photos/seed/blog-verify/800/500',
-    category: 'Legal Advice'
+    slug: 'verify-property-ownership-dha-2026',
+    title: 'How to Verify Property Ownership in DHA Karachi – 2026 Guide',
+    excerpt: 'Updated 2026 DHA verification process to ensure a secure and authentic transaction.',
+    date: 'Feb 05, 2026',
+    image: 'https://picsum.photos/seed/blog-verify-2026/800/500',
+    category: 'Legal Updates'
   },
   {
-    slug: 'best-time-to-buy-property-karachi-2025',
-    title: 'Best Time to Buy Property in Karachi (2025 Market Trends)',
-    excerpt: 'Analyzing seasonal trends and economic indicators to pinpoint the optimal time for property acquisition.',
-    date: 'Jan 20, 2025',
-    image: 'https://picsum.photos/seed/blog-time/800/500',
+    slug: 'property-price-trends-dha-karachi-2026',
+    title: '2026 Property Price Trends in DHA Karachi',
+    excerpt: 'Analyzing 2026 seasonal shifts and economic indicators shaping DHA Karachi\'s market.',
+    date: 'Feb 10, 2026',
+    image: 'https://picsum.photos/seed/blog-trends-2026/800/500',
     category: 'Market Trends'
   },
   {
-    slug: 'rental-property-investment-tips-roi',
-    title: 'Rental Property Investment – Tips for Maximum ROI',
-    excerpt: 'Strategies for maximizing your rental yields in Karachi\'s high-demand residential and commercial sectors.',
-    date: 'Jan 15, 2025',
-    image: 'https://picsum.photos/seed/blog-rental/800/500',
-    category: 'Investment'
-  },
-  {
-    slug: 'how-to-get-mortgage-bank-loan-pakistan',
-    title: 'How to Get a Mortgage/Bank Loan for Property in Pakistan',
-    excerpt: 'Navigating the banking landscape in Pakistan to secure financing for your dream home or investment.',
-    date: 'Jan 10, 2025',
-    image: 'https://picsum.photos/seed/blog-loan/800/500',
+    slug: 'mortgage-bank-loan-pakistan-2026',
+    title: 'How to Get a Mortgage/Bank Loan for Property in Pakistan 2026',
+    excerpt: 'Securing financing in the 2026 banking landscape of Pakistan for your dream home.',
+    date: 'Feb 15, 2026',
+    image: 'https://picsum.photos/seed/blog-loan-2026/800/500',
     category: 'Finance'
   },
   {
-    slug: 'future-developments-dha-karachi-2030',
-    title: 'Future Developments in DHA Karachi (2025-2030)',
-    excerpt: 'A visionary look at the upcoming mega-projects and infrastructure enhancements shaping DHA Karachi\'s future.',
-    date: 'Jan 05, 2025',
-    image: 'https://picsum.photos/seed/blog-future/800/500',
+    slug: 'rental-property-investment-roi-karachi-2026',
+    title: 'Rental Property Investment – 2026 Tips for Maximum ROI in Karachi',
+    excerpt: 'Maximizing your 2026 rental yields in Karachi\'s high-demand residential sectors.',
+    date: 'Feb 20, 2026',
+    image: 'https://picsum.photos/seed/blog-rental-2026/800/500',
+    category: 'Investment Guides'
+  },
+  {
+    slug: 'future-developments-dha-karachi-2026-2030',
+    title: 'Future Developments in DHA Karachi (2026-2030)',
+    excerpt: 'Upcoming 2026 mega-projects and infrastructure shaping DHA Karachi\'s future over the next decade.',
+    date: 'Feb 25, 2026',
+    image: 'https://picsum.photos/seed/blog-future-2026/800/500',
     category: 'Future Projects'
   }
 ];
