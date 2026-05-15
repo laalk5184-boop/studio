@@ -15,7 +15,7 @@ export default function AgentsPage() {
     <div className="min-h-screen bg-background">
       <nav className="glass py-6 px-6 border-b border-primary/10">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Link href="/"><Logo /></Link>
+          <Logo />
           <Link href="/list-property"><Button className="bg-primary text-background font-black rounded-full">Register as Agent</Button></Link>
         </div>
       </nav>

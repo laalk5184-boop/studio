@@ -103,7 +103,7 @@ export default function HomePage() {
       
       <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'glass py-4 shadow-xl' : 'bg-transparent py-8'}`}>
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          <Link href="/"><Logo /></Link>
+          <Logo />
 
           <div className="hidden lg:flex items-center gap-10 text-[13px] font-bold uppercase tracking-[0.2em]">
             <Link href="/marketplace" className="hover:text-primary transition-all duration-300 relative group">Marketplace</Link>

@@ -46,7 +46,7 @@ export default function ListPropertyPage() {
     <div className="min-h-screen bg-background flex flex-col">
       <nav className="p-6 glass border-b border-primary/10">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Link href="/"><Logo /></Link>
+          <Logo />
           <div className="hidden md:flex items-center gap-4">
             <div className={`w-3 h-3 rounded-full transition-colors ${step >= 1 ? 'bg-primary' : 'bg-muted'}`} />
             <div className={`w-12 h-1 ${step >= 2 ? 'bg-primary' : 'bg-muted'}`} />

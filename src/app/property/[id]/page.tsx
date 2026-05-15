@@ -73,7 +73,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
     <div className="min-h-screen bg-background">
       <nav className="glass sticky top-0 z-50 py-4 px-6 border-b border-primary/10">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Link href="/"><Logo /></Link>
+          <Logo />
           <div className="flex gap-4">
             <Link href="/marketplace">
               <Button variant="ghost" className="font-bold"><ArrowLeft className="w-4 h-4 mr-2" /> Karachi Marketplace</Button>

@@ -114,7 +114,7 @@ export default function MarketplacePage() {
     <div className="min-h-screen bg-background">
       <nav className="glass sticky top-0 z-50 py-4 px-6 border-b border-primary/10">
         <div className="max-w-[1600px] mx-auto flex justify-between items-center gap-8">
-          <Link href="/"><Logo /></Link>
+          <Logo />
           <div className="flex-1 max-w-2xl relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
             <Input 
