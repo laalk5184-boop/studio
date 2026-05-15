@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "stn-logo",
+      "description": "STN Estate Circular Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=400&auto=format&fit=crop",
+      "imageHint": "real estate logo"
+    },
+    {
+      "id": "hero-main",
+      "description": "Luxurious mansion in Karachi",
+      "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920",
+      "imageHint": "luxury mansion"
+    },
+    {
+      "id": "prop-1",
+      "description": "Modern Villa in Bahria Town",
+      "imageUrl": "https://picsum.photos/seed/p1/800/600",
+      "imageHint": "modern villa"
+    },
+    {
+      "id": "prop-2",
+      "description": "Luxury Apartment in DHA",
+      "imageUrl": "https://picsum.photos/seed/p2/800/600",
+      "imageHint": "luxury apartment"
+    },
+    {
+      "id": "agent-1",
+      "description": "Professional Agent 1",
+      "imageUrl": "https://picsum.photos/seed/a1/400/400",
+      "imageHint": "businessman portrait"
+    },
+    {
+      "id": "blog-1",
+      "description": "Real Estate Trends Karachi",
+      "imageUrl": "https://picsum.photos/seed/b1/800/500",
+      "imageHint": "city architecture"
+    }
+  ]
+}
