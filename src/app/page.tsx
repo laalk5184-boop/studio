@@ -109,7 +109,7 @@ export default function HomePage() {
           <div className="hidden lg:flex items-center gap-10 text-[11px] font-black uppercase tracking-[0.2em]">
             <Link href="/marketplace" className="hover:text-secondary transition-colors">Marketplace</Link>
             <Link href="/agents" className="hover:text-secondary transition-colors">Agents</Link>
-            <Link href="/blog" className="hover:text-secondary transition-colors">Insights</Link>
+            <Link href="/blog" className="hover:text-secondary transition-colors">Articles</Link>
             <Link href="/contact" className="hover:text-secondary transition-colors">Contact</Link>
             <Link href="/list-property">
               <Button className="bg-primary text-primary-foreground font-black rounded-full px-8 hover:scale-105 transition-all shadow-xl shadow-primary/20 pulse-hover">
@@ -238,12 +238,12 @@ export default function HomePage() {
       <section className="py-24 px-6 max-w-7xl mx-auto space-y-16">
         <div className="reveal flex flex-col md:flex-row justify-between items-end gap-8 text-center md:text-left">
           <div className="space-y-4">
-            <h2 className="text-4xl md:text-6xl font-black font-headline tracking-tighter">Latest <span className="gradient-gold">Guides</span></h2>
-            <p className="text-muted-foreground text-lg max-w-xl italic">Expert insights for buying and selling property in DHA Karachi.</p>
+            <h2 className="text-4xl md:text-6xl font-black font-headline tracking-tighter">Latest <span className="gradient-gold">Articles</span></h2>
+            <p className="text-muted-foreground text-lg max-w-xl italic">Expert insights for buying and selling property in DHA Karachi from STN Estate.</p>
           </div>
           <Link href="/blog">
             <Button variant="outline" className="rounded-full h-12 px-8 border-primary/20 hover:border-primary group">
-              View All Insights <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
+              View All Articles <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
             </Button>
           </Link>
         </div>
@@ -267,7 +267,7 @@ export default function HomePage() {
                   <h3 className="text-2xl font-black font-headline tracking-tighter group-hover:text-primary transition-colors leading-tight">{post.title}</h3>
                   <p className="text-muted-foreground font-medium line-clamp-3 flex-1">{post.excerpt}</p>
                   <Button variant="link" className="p-0 text-primary font-black uppercase tracking-widest text-xs group-hover:translate-x-2 transition-transform h-auto mt-6">
-                    Read Guide <ArrowRight className="w-4 h-4 ml-2" />
+                    Read Article <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
               </Card>

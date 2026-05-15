@@ -15,13 +15,10 @@ import {
   MessageSquare, 
   Share2, 
   CheckCircle2, 
-  TrendingUp, 
   ShieldCheck, 
   ArrowRight,
   Info,
   FileText,
-  TrendingDown,
-  LineChart,
   LayoutGrid,
   Check
 } from 'lucide-react';
@@ -34,8 +31,8 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-6 bg-background">
         <h1 className="text-4xl font-black font-headline">Article Not Found</h1>
-        <p className="text-muted-foreground">The guide you are looking for is being updated by our Karachi research team.</p>
-        <Link href="/blog"><Button>Back to Insights</Button></Link>
+        <p className="text-muted-foreground">The article you are looking for is being updated by our Karachi research team.</p>
+        <Link href="/blog"><Button>Back to Articles</Button></Link>
       </div>
     );
   }
@@ -47,7 +44,7 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
           <Logo />
           <div className="flex gap-4">
             <Link href="/blog">
-              <Button variant="ghost" className="font-bold"><ArrowLeft className="w-4 h-4 mr-2" /> Back to Blog</Button>
+              <Button variant="ghost" className="font-bold"><ArrowLeft className="w-4 h-4 mr-2" /> Back to Articles</Button>
             </Link>
           </div>
         </div>
@@ -60,7 +57,7 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
             <span className="flex items-center gap-2 bg-muted px-4 py-1.5 rounded-full"><Calendar className="w-3 h-3" /> {post.date}</span>
           </div>
           <h1 className="text-5xl md:text-6xl font-black font-headline tracking-tighter leading-[1.1]">{post.title}</h1>
-          <p className="text-xl text-muted-foreground font-medium italic">Expert analysis by STN Estate Research Division</p>
+          <p className="text-xl text-muted-foreground font-medium italic">Expert Article by STN Estate Research Division</p>
         </header>
 
         <div className="relative aspect-[21/9] rounded-[2.5rem] overflow-hidden border border-primary/10 shadow-2xl">
@@ -326,7 +323,7 @@ function MarketTrendsContent() {
     <div className="space-y-10">
       <p>Timing is everything. Discover the seasonal shifts in Karachi's real estate market for 2025 and learn when to buy for maximum appreciation.</p>
       <div className="p-12 glass border border-primary/20 rounded-[3rem] text-center space-y-6">
-         <LineChart className="w-24 h-24 mx-auto text-primary opacity-20 floating" />
+         <LayoutGrid className="w-24 h-24 mx-auto text-primary opacity-20" />
          <h4 className="text-2xl font-black italic">Projected 2025 Price Trend</h4>
          <p className="text-lg text-muted-foreground">Prices are expected to stabilize in Q2 with a 12-15% rise by Q4.</p>
          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

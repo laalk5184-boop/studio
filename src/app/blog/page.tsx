@@ -7,7 +7,7 @@ import { Logo } from '@/components/Logo';
 import { BLOG_POSTS } from '@/app/data/mock-data';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Calendar, ArrowRight, TrendingUp, Tag } from 'lucide-react';
+import { Calendar, ArrowRight, Tag } from 'lucide-react';
 import Image from 'next/image';
 
 export default function BlogPage() {
@@ -25,8 +25,8 @@ export default function BlogPage() {
       <div className="max-w-7xl mx-auto px-6 py-20 space-y-16">
         <div className="flex flex-col md:flex-row justify-between items-end gap-8">
           <div className="space-y-4">
-            <h1 className="text-7xl font-black font-headline tracking-tighter italic">Karachi <span className="gradient-gold">Insights</span></h1>
-            <p className="text-xl text-muted-foreground max-w-xl font-medium">Pakistan's most authoritative real estate guides, research papers, and market performance reports.</p>
+            <h1 className="text-7xl font-black font-headline tracking-tighter italic">Latest <span className="gradient-gold">Articles</span></h1>
+            <p className="text-xl text-muted-foreground max-w-xl font-medium">Pakistan's most authoritative real estate guides, research papers, and market performance reports from STN Estate.</p>
           </div>
           <div className="hidden md:flex gap-4">
             {['Investment', 'Legal Advice', 'Market Trends', 'Construction'].map(cat => (
@@ -54,7 +54,7 @@ export default function BlogPage() {
                   <h3 className={`${idx === 0 ? 'text-5xl' : 'text-3xl'} font-black font-headline tracking-tighter group-hover:text-primary transition-colors leading-tight`}>{post.title}</h3>
                   <p className="text-muted-foreground font-medium line-clamp-3 flex-1">{post.excerpt}</p>
                   <Button variant="link" className="p-0 text-primary font-black uppercase tracking-widest text-xs group-hover:translate-x-2 transition-transform h-auto mt-6">
-                    Read Full Guide <ArrowRight className="w-4 h-4 ml-2" />
+                    Read Full Article <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
               </Card>
