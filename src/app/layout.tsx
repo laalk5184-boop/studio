@@ -2,6 +2,8 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { StickySocials } from '@/components/StickySocials';
+import { GlobalFeatures } from '@/components/GlobalFeatures';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'STN ESTATE | Karachi\'s Premier Property Platform',
@@ -21,7 +23,9 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
+        <Toaster />
         <StickySocials />
+        <GlobalFeatures />
         {children}
       </body>
     </html>

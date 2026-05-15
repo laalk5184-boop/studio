@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { PROPERTIES, Property } from '@/app/data/mock-data';
@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { 
   Search, 
   MapPin, 
@@ -19,7 +20,9 @@ import {
   Heart, 
   Home, 
   X,
-  Star
+  Star,
+  ArrowRight,
+  TrendingUp
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -36,6 +39,7 @@ import {
 } from "@/components/ui/sheet";
 import Image from 'next/image';
 import { Footer } from '@/components/Footer';
+import { toast } from '@/hooks/use-toast';
 
 type SortOption = 'newest' | 'price-low' | 'price-high' | 'area';
 
@@ -44,6 +48,16 @@ export default function MarketplacePage() {
   const [typeFilter, setTypeFilter] = useState('All');
   const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
   const [sortBy, setSortBy] = useState<SortOption>('newest');
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [favorites, setFavorites] = useState<string[]>([]);
+
+  useEffect(() => {
+    const savedFavs = localStorage.getItem('unique_favs');
+    if (savedFavs) setFavorites(JSON.parse(savedFavs));
+    
+    const savedCompare = localStorage.getItem('stn_compare_ids');
+    if (savedCompare) setCompareIds(JSON.parse(savedCompare));
+  }, []);
 
   const filtered = useMemo(() => {
     let result = PROPERTIES.filter(p => {
@@ -69,6 +83,38 @@ export default function MarketplacePage() {
     return result;
   }, [search, typeFilter, sortBy]);
 
+  const toggleFavorite = (id: string) => {
+    const newFavs = favorites.includes(id) 
+      ? favorites.filter(f => f !== id) 
+      : [...favorites, id];
+    setFavorites(newFavs);
+    localStorage.setItem('unique_favs', JSON.stringify(newFavs));
+    toast({
+      title: favorites.includes(id) ? "Removed from Favorites" : "Added to Favorites",
+      description: "Saved to your exclusive collection.",
+    });
+  };
+
+  const toggleCompare = (id: string) => {
+    if (compareIds.includes(id)) {
+      const newIds = compareIds.filter(f => f !== id);
+      setCompareIds(newIds);
+      localStorage.setItem('stn_compare_ids', JSON.stringify(newIds));
+    } else {
+      if (compareIds.length >= 3) {
+        toast({
+          variant: "destructive",
+          title: "Limit Reached",
+          description: "You can only compare up to 3 properties side-by-side.",
+        });
+        return;
+      }
+      const newIds = [...compareIds, id];
+      setCompareIds(newIds);
+      localStorage.setItem('stn_compare_ids', JSON.stringify(newIds));
+    }
+  };
+
   const sortLabels: Record<SortOption, string> = {
     'newest': 'Newest First',
     'price-low': 'Price: Low to High',
@@ -76,197 +122,152 @@ export default function MarketplacePage() {
     'area': 'Largest Area'
   };
 
-  const FilterContent = () => (
-    <div className="space-y-10">
-      <div className="space-y-4">
-        <h4 className="text-sm font-black uppercase tracking-widest text-primary">Location</h4>
-        <div className="flex flex-col gap-2">
-          <Badge className="bg-primary text-background justify-center py-2 rounded-xl font-bold">Karachi (Active)</Badge>
-          <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest text-center mt-2">Serving Only Karachi</p>
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        <h4 className="text-sm font-black uppercase tracking-widest text-primary">Property Type</h4>
-        <div className="flex flex-wrap gap-2">
-          {['All', 'House', 'Villa', 'Apartment', 'Plot', 'Commercial'].map(type => (
-            <Badge 
-              key={type} 
-              onClick={() => setTypeFilter(type)}
-              className={`cursor-pointer px-4 py-2 rounded-lg text-sm transition-all ${typeFilter === type ? 'bg-primary text-background' : 'bg-muted text-muted-foreground hover:bg-muted/80'}`}
-            >
-              {type}
-            </Badge>
-          ))}
-        </div>
-      </div>
-
-      <div className="p-8 rounded-[2rem] bg-primary/10 border border-primary/20 space-y-6">
-        <h3 className="text-2xl font-black font-headline">Karachi Expert Advice</h3>
-        <p className="text-muted-foreground text-sm font-medium">Connect with our top regional experts for a free Karachi property consultation.</p>
-        <Link href="/contact" className="block">
-          <Button className="w-full bg-primary text-background font-black rounded-xl h-12">Contact Agent</Button>
-        </Link>
-      </div>
-    </div>
-  );
-
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <nav className="glass sticky top-0 z-50 py-4 px-6 border-b border-primary/10">
         <div className="max-w-[1600px] mx-auto flex justify-between items-center gap-8">
           <Logo />
-          <div className="flex-1 max-w-2xl relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
+          <div className="flex-1 max-w-2xl relative group">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5 group-hover:scale-110 transition-transform" />
             <Input 
-              placeholder="Search Karachi properties (e.g. DHA Phase 8, Bahria)..." 
-              className="pl-12 h-12 rounded-full border-primary/20 bg-background/50 text-lg" 
+              placeholder="Search Karachi (e.g. DHA Phase 8, Bahria)..." 
+              className="pl-12 h-14 rounded-full border-primary/20 bg-background/50 text-lg focus:ring-primary/20" 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <div className="flex items-center gap-4">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="outline" className="xl:hidden rounded-full border-primary/20 hover:border-primary">
-                  <SlidersHorizontal className="w-4 h-4 mr-2" /> Filters
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="w-[300px] bg-background border-r border-primary/10">
-                <SheetHeader className="mb-8">
-                  <SheetTitle className="font-headline font-black text-2xl uppercase italic">Filters</SheetTitle>
-                </SheetHeader>
-                <FilterContent />
-              </SheetContent>
-            </Sheet>
-            
-            <div className="hidden sm:flex bg-muted rounded-full p-1">
-              <Button 
-                variant={viewMode === 'grid' ? 'default' : 'ghost'} 
-                size="sm" 
-                className={`rounded-full px-4 ${viewMode === 'grid' ? 'bg-primary text-background' : ''}`}
-                onClick={() => setViewMode('grid')}
-              >
-                <Grid className="w-4 h-4 mr-2" /> Grid
+          <div className="flex items-center gap-6">
+            <Link href="/favorites">
+              <Button variant="ghost" className="relative group font-black text-xs uppercase tracking-widest">
+                <Heart className={`w-5 h-5 mr-2 ${favorites.length > 0 ? 'fill-red-500 text-red-500' : ''}`} />
+                Saved ({favorites.length})
               </Button>
-              <Button 
-                variant={viewMode === 'map' ? 'default' : 'ghost'} 
-                size="sm" 
-                className={`rounded-full px-4 ${viewMode === 'map' ? 'bg-primary text-background' : ''}`}
-                onClick={() => setViewMode('map')}
-              >
-                <MapIcon className="w-4 h-4 mr-2" /> Map
+            </Link>
+            <Link href="/compare">
+              <Button variant="ghost" className="relative group font-black text-xs uppercase tracking-widest">
+                <TrendingUp className="w-5 h-5 mr-2" />
+                Compare ({compareIds.length})
               </Button>
-            </div>
+            </Link>
           </div>
         </div>
       </nav>
 
       <div className="max-w-[1600px] mx-auto px-6 py-12 flex gap-12 flex-1">
-        {/* Sidebar Filters */}
-        <aside className="w-80 hidden xl:block shrink-0">
-          <FilterContent />
+        <aside className="w-80 hidden xl:block shrink-0 space-y-10">
+          <div className="space-y-4">
+            <h4 className="text-sm font-black uppercase tracking-widest text-primary">Property Type</h4>
+            <div className="flex flex-wrap gap-2">
+              {['All', 'House', 'Villa', 'Apartment', 'Plot', 'Commercial'].map(type => (
+                <button 
+                  key={type} 
+                  onClick={() => setTypeFilter(type)}
+                  className={`px-4 py-2 rounded-lg text-sm font-bold transition-all border ${typeFilter === type ? 'bg-primary text-background border-primary' : 'bg-muted border-transparent hover:border-primary/20'}`}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="p-8 rounded-[2rem] bg-primary/10 border border-primary/20 space-y-6">
+             <Badge className="bg-primary text-background">VIP Access</Badge>
+             <h3 className="text-2xl font-black font-headline">Karachi Experts</h3>
+             <p className="text-muted-foreground text-sm font-medium">Direct access to DHA & Bahria Town acquisition specialists.</p>
+             <Link href="/contact" className="block"><Button className="w-full bg-primary text-background font-black rounded-xl">Contact Agent</Button></Link>
+          </div>
         </aside>
 
-        {/* Main Content */}
         <div className="flex-1 space-y-8">
           <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-black font-headline">{filtered.length} Karachi Properties <span className="text-primary">Found</span></h1>
-            <div className="flex items-center gap-4 text-sm font-bold text-muted-foreground">
-              Sort by: 
-              <DropdownMenu>
+            <h1 className="text-3xl font-black font-headline">{filtered.length} Karachi Results</h1>
+            <div className="flex items-center gap-6">
+               <div className="hidden sm:flex bg-muted rounded-full p-1">
+                  <Button variant={viewMode === 'grid' ? 'default' : 'ghost'} size="sm" className="rounded-full" onClick={() => setViewMode('grid')}><Grid className="w-4 h-4 mr-2" /> Grid</Button>
+                  <Button variant={viewMode === 'map' ? 'default' : 'ghost'} size="sm" className="rounded-full" onClick={() => setViewMode('map')}><MapIcon className="w-4 h-4 mr-2" /> Map</Button>
+               </div>
+               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="text-foreground font-black uppercase tracking-widest text-xs">
-                    {sortLabels[sortBy]} <ChevronDown className="ml-2 w-4 h-4 text-primary" />
+                  <Button variant="ghost" className="font-black text-xs uppercase tracking-widest border border-primary/10">
+                    Sort: {sortLabels[sortBy]} <ChevronDown className="ml-2 w-4 h-4" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="bg-background border-primary/10">
+                <DropdownMenuContent align="end">
                   {Object.entries(sortLabels).map(([key, label]) => (
-                    <DropdownMenuItem 
-                      key={key} 
-                      onClick={() => setSortBy(key as SortOption)}
-                      className="font-bold hover:text-primary transition-colors cursor-pointer"
-                    >
-                      {label}
-                    </DropdownMenuItem>
+                    <DropdownMenuItem key={key} onClick={() => setSortBy(key as SortOption)} className="font-bold cursor-pointer">{label}</DropdownMenuItem>
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
           </div>
 
-          {viewMode === 'grid' ? (
+          {filtered.length > 0 ? (
             <div className="grid md:grid-cols-2 2xl:grid-cols-3 gap-8">
               {filtered.map(prop => (
-                <PropertyItem key={prop.id} property={prop} />
+                <Card key={prop.id} className="glass border-primary/10 overflow-hidden group h-full flex flex-col tilt-card">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image src={prop.image} alt={prop.title} fill className="object-cover group-hover:scale-110 transition-transform duration-1000" />
+                    <div className="absolute top-4 left-4 flex gap-2">
+                      <Badge className="bg-primary text-background font-black uppercase">Karachi</Badge>
+                      {prop.featured && <Badge className="bg-secondary text-background font-black">Elite</Badge>}
+                    </div>
+                    <div className="absolute top-4 right-4 flex flex-col gap-2">
+                      <button 
+                        onClick={(e) => { e.preventDefault(); toggleFavorite(prop.id); }}
+                        className={`p-3 rounded-full backdrop-blur-md transition-all ${favorites.includes(prop.id) ? 'bg-red-500 text-white' : 'bg-background/50 text-white hover:bg-white hover:text-red-500'}`}
+                      >
+                        <Heart className={`w-5 h-5 ${favorites.includes(prop.id) ? 'fill-current' : ''}`} />
+                      </button>
+                    </div>
+                    <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+                      <div className="bg-background/80 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                        <p className="text-primary font-black text-xl">PKR {(prop.price / 10000000).toFixed(2)} Cr</p>
+                      </div>
+                      <div className="flex items-center gap-2 bg-background/80 backdrop-blur-md p-2 rounded-lg border border-white/10" onClick={(e) => e.stopPropagation()}>
+                        <Checkbox 
+                          id={`compare-${prop.id}`} 
+                          checked={compareIds.includes(prop.id)} 
+                          onCheckedChange={() => toggleCompare(prop.id)}
+                          className="border-primary data-[state=checked]:bg-primary"
+                        />
+                        <label htmlFor={`compare-${prop.id}`} className="text-[9px] font-black uppercase tracking-widest cursor-pointer">Compare</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-8 space-y-4 flex-1 flex flex-col">
+                    <div className="space-y-1">
+                      <h3 className="text-2xl font-black font-headline group-hover:text-primary transition-colors line-clamp-1">{prop.title}</h3>
+                      <p className="text-muted-foreground flex items-center text-xs font-bold uppercase tracking-widest"><MapPin className="w-4 h-4 mr-1 text-primary" /> {prop.location}</p>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className={`w-4 h-4 ${i < Math.floor(prop.rating) ? 'fill-accent text-accent' : 'text-muted'}`} />
+                      ))}
+                      <span className="text-sm font-black ml-2">{prop.rating}</span>
+                    </div>
+                    <div className="flex gap-6 pt-4 border-t border-primary/5 text-xs font-black uppercase tracking-[0.1em] text-muted-foreground">
+                      <div className="flex items-center gap-1"><Home className="w-4 h-4 text-primary" /> {prop.beds}B</div>
+                      <div className="flex items-center gap-1"> {prop.area}</div>
+                    </div>
+                    <Link href={`/property/${prop.id}`} className="mt-auto">
+                      <Button className="w-full h-12 bg-primary text-background font-black rounded-xl hover:scale-105 transition-transform group">
+                        View Details <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
+                      </Button>
+                    </Link>
+                  </div>
+                </Card>
               ))}
             </div>
           ) : (
-            <div className="relative h-[70vh] rounded-[2rem] overflow-hidden bg-muted/20 border border-primary/10 flex items-center justify-center group">
-              <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1920')] bg-cover grayscale" />
-              <div className="relative z-10 text-center space-y-4 max-w-md mx-auto p-8 glass rounded-3xl">
-                <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6 floating">
-                  <MapPin className="w-10 h-10 text-primary" />
-                </div>
-                <h3 className="text-3xl font-black font-headline italic">Karachi GIS View</h3>
-                <p className="text-muted-foreground">Currently displaying {filtered.length} property clusters in Karachi hotspots: DHA, Bahria, and Clifton.</p>
-                <Button onClick={() => setViewMode('grid')} className="bg-primary text-background font-black rounded-xl">Switch to Grid View</Button>
-              </div>
-            </div>
+             <div className="text-center py-32 space-y-6">
+                <Search className="w-20 h-20 text-muted-foreground mx-auto opacity-20" />
+                <h3 className="text-3xl font-black font-headline italic">No matches for "{search}"</h3>
+                <p className="text-muted-foreground">Try searching for DHA Phase 8, Bahria, or Clifton.</p>
+                <Button onClick={() => setSearch('')} variant="outline" className="rounded-xl font-bold">Clear All Search</Button>
+             </div>
           )}
         </div>
       </div>
       <Footer />
     </div>
-  );
-}
-
-function PropertyItem({ property }: { property: Property }) {
-  return (
-    <Link href={`/property/${property.id}`} className="group block h-full">
-      <Card className="glass border-primary/10 overflow-hidden h-full tilt-card">
-        <div className="relative aspect-[16/10] overflow-hidden">
-          <Image src={property.image} alt={property.title} fill className="object-cover group-hover:scale-110 transition-transform duration-1000" />
-          <div className="absolute top-4 left-4">
-            <Badge className="bg-primary text-background font-black uppercase">Karachi</Badge>
-          </div>
-          <button 
-            onClick={(e) => { e.preventDefault(); }}
-            className="absolute top-4 right-4 p-2 bg-background/50 backdrop-blur rounded-full text-white hover:text-primary transition-colors z-10"
-          >
-            <Heart className="w-5 h-5" />
-          </button>
-          <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/90 to-transparent">
-            <p className="text-primary font-black text-2xl">PKR {(property.price / 10000000).toFixed(2)} Cr</p>
-          </div>
-        </div>
-        <div className="p-6 space-y-4">
-          <div className="space-y-1">
-            <h3 className="text-xl font-black font-headline group-hover:text-primary transition-colors line-clamp-1">{property.title}</h3>
-            <p className="text-muted-foreground flex items-center text-xs font-bold uppercase tracking-widest"><MapPin className="w-4 h-4 mr-1 text-primary" /> {property.location}</p>
-          </div>
-          
-          {/* Rating Section */}
-          <div className="flex items-center gap-1 group/rating">
-            <div className="flex items-center gap-0.5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star 
-                  key={i} 
-                  className={`w-4 h-4 transition-all duration-300 ${i < Math.floor(property.rating) ? 'fill-accent text-accent group-hover/rating:scale-110 group-hover/rating:drop-shadow-[0_0_5px_rgba(212,175,55,0.5)]' : 'text-muted'}`} 
-                />
-              ))}
-            </div>
-            <span className="text-sm font-black text-foreground ml-2">{property.rating}</span>
-            <span className="text-[10px] text-muted-foreground font-bold ml-1">({property.reviews} reviews)</span>
-          </div>
-
-          <div className="flex gap-6 pt-4 border-t border-primary/5 text-xs font-black uppercase tracking-[0.1em] text-muted-foreground">
-            <div className="flex items-center gap-1"><Home className="w-4 h-4 text-primary" /> {property.beds}B</div>
-            <div className="flex items-center gap-1"><X className="w-4 h-4 text-primary" /> {property.baths}B</div>
-            <div className="flex items-center gap-1"> {property.area}</div>
-          </div>
-        </div>
-      </Card>
-    </Link>
   );
 }

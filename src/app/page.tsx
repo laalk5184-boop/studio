@@ -34,7 +34,6 @@ import { PROPERTIES, BLOG_POSTS } from '@/app/data/mock-data';
 import { TrustCounters } from '@/components/TrustCounters';
 import { ServiceCard } from '@/components/ServiceCard';
 import { toast } from '@/hooks/use-toast';
-import { Toaster } from '@/components/ui/toaster';
 import { Footer } from '@/components/Footer';
 
 interface HeroParticle {
@@ -99,15 +98,15 @@ export default function HomePage() {
 
   return (
     <main className="relative min-h-screen bg-background text-foreground selection:bg-secondary/30">
-      <Toaster />
-      
       <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'glass py-3 shadow-lg' : 'bg-transparent py-6'}`}>
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
           <Logo />
 
           <div className="hidden lg:flex items-center gap-10 text-[11px] font-black uppercase tracking-[0.2em]">
             <Link href="/marketplace" className="hover:text-secondary transition-colors">Marketplace</Link>
-            <Link href="/agents" className="hover:text-secondary transition-colors">Agents</Link>
+            <Link href="/favorites" className="hover:text-secondary transition-colors flex items-center gap-1">
+               Saved {favorites.length > 0 && <Badge className="h-4 w-4 p-0 flex items-center justify-center text-[8px] bg-red-500">{favorites.length}</Badge>}
+            </Link>
             <Link href="/blog" className="hover:text-secondary transition-colors">Latest Articles</Link>
             <Link href="/contact" className="hover:text-secondary transition-colors">Contact</Link>
             <Link href="/list-property">
@@ -171,7 +170,7 @@ export default function HomePage() {
             </div>
             <div className="flex-1 flex items-center px-6 bg-white/10 rounded-[2rem]">
               <Home className="text-secondary w-5 h-5 mr-4" />
-              <select className="bg-transparent w-full text-lg h-16 focus:outline-none appearance-none cursor-pointer text-white">
+              <select className="bg-transparent w-full text-lg h-16 focus:outline-none appearance-none cursor-pointer text-white font-bold">
                 <option className="bg-primary text-white">Luxury Villa</option>
                 <option className="bg-primary text-white">Apartment</option>
                 <option className="bg-primary text-white">Plot</option>
@@ -180,7 +179,7 @@ export default function HomePage() {
             </div>
             <Link href="/marketplace" className="w-full md:w-auto">
               <Button size="lg" className="w-full h-16 px-12 bg-secondary text-secondary-foreground font-black rounded-[2rem] text-lg hover:scale-95 transition-all shadow-xl shadow-secondary/30">
-                Search
+                Contact Now
               </Button>
             </Link>
           </div>
@@ -276,10 +275,6 @@ export default function HomePage() {
       </section>
 
       <Footer />
-
-      <a href="https://wa.me/923423200070" target="_blank" className="fixed bottom-8 right-8 z-50 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white shadow-3xl hover:scale-110 transition-transform pulse-hover">
-        <MessageSquare className="w-8 h-8" />
-      </a>
     </main>
   );
 }
@@ -315,7 +310,6 @@ function PropertyCard({ property, isFavorite, onToggleFav }: { property: any, is
           <p className="text-white/50 flex items-center text-[10px] font-bold uppercase tracking-widest"><MapPin className="w-3 h-3 mr-2 text-secondary" /> {property.location}</p>
         </div>
         
-        {/* Rating Section */}
         <div className="flex items-center gap-1 group/rating">
           <div className="flex items-center gap-0.5">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -334,11 +328,16 @@ function PropertyCard({ property, isFavorite, onToggleFav }: { property: any, is
           <div className="flex items-center gap-2"><Building2 className="w-3.5 h-3.5 text-secondary" /> {property.baths} Bath</div>
           <div className="flex items-center gap-2"> {property.area}</div>
         </div>
-        <Link href={`/property/${property.id}`}>
-          <Button variant="outline" className="w-full h-12 border-white/10 hover:bg-secondary hover:text-secondary-foreground text-white font-black rounded-xl text-[10px] uppercase tracking-widest">
-            View Details <ChevronRight className="w-3 h-3 ml-2" />
+        <div className="grid grid-cols-2 gap-2">
+           <Link href={`/property/${property.id}`} className="col-span-1">
+            <Button variant="outline" className="w-full h-12 border-white/10 hover:bg-secondary hover:text-secondary-foreground text-white font-black rounded-xl text-[10px] uppercase tracking-widest">
+              Details
+            </Button>
+          </Link>
+          <Button className="col-span-1 h-12 bg-secondary text-background font-black rounded-xl text-[10px] uppercase tracking-widest">
+            Contact
           </Button>
-        </Link>
+        </div>
       </CardContent>
     </Card>
   );
