@@ -4,7 +4,7 @@ export interface Property {
   title: string;
   price: number;
   location: string;
-  city: 'Karachi' | 'Lahore' | 'Islamabad';
+  city: 'Karachi';
   type: 'House' | 'Villa' | 'Apartment' | 'Commercial' | 'Plot';
   beds: number;
   baths: number;
@@ -17,37 +17,37 @@ export interface Property {
 }
 
 export const PROPERTIES: Property[] = [
-  { id: '1', title: 'Modern 1 Kanal Villa', price: 85000000, location: 'DHA Phase 6', city: 'Lahore', type: 'Villa', beds: 5, baths: 6, area: '500 Sq Yd', image: 'https://picsum.photos/seed/1/800/600', featured: true, phase: '6', yearBuilt: 2022, facing: 'East' },
-  { id: '2', title: 'Luxury Penthouse', price: 45000000, location: 'Emar Oceanfront', city: 'Karachi', type: 'Apartment', beds: 3, baths: 4, area: '3200 Sq Ft', image: 'https://picsum.photos/seed/2/800/600', featured: true, phase: '8', yearBuilt: 2023, facing: 'Sea View' },
-  { id: '3', title: 'Corner Plot 10 Marla', price: 25000000, location: 'Bahria Town Phase 8', city: 'Islamabad', type: 'Plot', beds: 0, baths: 0, area: '250 Sq Yd', image: 'https://picsum.photos/seed/3/800/600', phase: '8', facing: 'Corner' },
-  { id: '4', title: 'Executive Commercial Office', price: 120000000, location: 'Blue Area', city: 'Islamabad', type: 'Commercial', beds: 0, baths: 2, area: '1200 Sq Ft', image: 'https://picsum.photos/seed/4/800/600', yearBuilt: 2020 },
-  { id: '5', title: 'Spanish Design House', price: 55000000, location: 'Lake City', city: 'Lahore', type: 'House', beds: 4, baths: 5, area: '10 Marla', image: 'https://picsum.photos/seed/5/800/600', phase: 'M1', yearBuilt: 2021, facing: 'North' },
-  { id: '6', title: 'Sea Facing Apartment', price: 38000000, location: 'Clifton Block 4', city: 'Karachi', type: 'Apartment', beds: 2, baths: 3, area: '1800 Sq Ft', image: 'https://picsum.photos/seed/6/800/600', phase: '4', yearBuilt: 2019, facing: 'West' },
-  { id: '7', title: 'DHA Phase 8 Elite Villa', price: 145000000, location: 'DHA Phase 8', city: 'Karachi', type: 'Villa', beds: 6, baths: 7, area: '1000 Sq Yd', image: 'https://picsum.photos/seed/7/800/600', featured: true, phase: '8' },
-  { id: '8', title: 'Gulberg Heights Apartment', price: 28000000, location: 'Gulberg III', city: 'Lahore', type: 'Apartment', beds: 2, baths: 2, area: '1400 Sq Ft', image: 'https://picsum.photos/seed/8/800/600', phase: '3' },
-  { id: '9', title: 'Commercial Plaza Sector F-7', price: 450000000, location: 'Sector F-7', city: 'Islamabad', type: 'Commercial', beds: 0, baths: 8, area: '2 Kanal', image: 'https://picsum.photos/seed/9/800/600', phase: 'F-7' },
-  { id: '10', title: 'Modern House Bahria Orchard', price: 32000000, location: 'Bahria Orchard', city: 'Lahore', type: 'House', beds: 3, baths: 4, area: '8 Marla', image: 'https://picsum.photos/seed/10/800/600', phase: 'Phase 2' },
-  { id: '11', title: 'DHA Phase 5 Residence', price: 72000000, location: 'DHA Phase 5', city: 'Karachi', type: 'House', beds: 4, baths: 4, area: '500 Sq Yd', image: 'https://picsum.photos/seed/11/800/600', phase: '5' },
-  { id: '12', title: 'Islamabad View Apartment', price: 18000000, location: 'E-11', city: 'Islamabad', type: 'Apartment', beds: 1, baths: 1, area: '800 Sq Ft', image: 'https://picsum.photos/seed/12/800/600', phase: 'E-11' },
-  { id: '13', title: 'Commercial Plot DHA 6', price: 95000000, location: 'DHA Phase 6', city: 'Lahore', type: 'Plot', beds: 0, baths: 0, area: '4 Marla', image: 'https://picsum.photos/seed/13/800/600', phase: '6' },
-  { id: '14', title: 'Clifton Beach Villa', price: 210000000, location: 'Clifton Block 2', city: 'Karachi', type: 'Villa', beds: 5, baths: 6, area: '1000 Sq Yd', image: 'https://picsum.photos/seed/14/800/600', phase: '2' },
-  { id: '15', title: 'Bahria Enclave Villa', price: 48000000, location: 'Bahria Enclave', city: 'Islamabad', type: 'Villa', beds: 4, baths: 4, area: '10 Marla', image: 'https://picsum.photos/seed/15/800/600', phase: 'Sector A' },
-  { id: '16', title: 'Askari 11 Apartment', price: 35000000, location: 'Askari 11', city: 'Lahore', type: 'Apartment', beds: 3, baths: 3, area: '2200 Sq Ft', image: 'https://picsum.photos/seed/16/800/600', phase: 'Sector B' },
-  { id: '17', title: 'DHA Phase 2 Extension Plot', price: 15000000, location: 'DHA Phase 2', city: 'Islamabad', type: 'Plot', beds: 0, baths: 0, area: '1 Kanal', image: 'https://picsum.photos/seed/17/800/600', phase: '2' },
-  { id: '18', title: 'Cantt Garden House', price: 88000000, location: 'Cavalry Ground', city: 'Lahore', type: 'House', beds: 5, baths: 5, area: '1 Kanal', image: 'https://picsum.photos/seed/18/800/600', phase: 'C' },
-  { id: '19', title: 'PECHS Commercial Office', price: 55000000, location: 'PECHS Block 2', city: 'Karachi', type: 'Commercial', beds: 0, baths: 2, area: '1500 Sq Ft', image: 'https://picsum.photos/seed/19/800/600', phase: '2' },
-  { id: '20', title: 'Bani Gala Heights Villa', price: 130000000, location: 'Bani Gala', city: 'Islamabad', type: 'Villa', beds: 5, baths: 6, area: '4 Kanal', image: 'https://picsum.photos/seed/20/800/600', phase: 'Hilltop' },
-  { id: '21', title: 'DHA Phase 9 Townhouse', price: 42000000, location: 'DHA Phase 9 Prism', city: 'Lahore', type: 'House', beds: 3, baths: 3, area: '5 Marla', image: 'https://picsum.photos/seed/21/800/600', phase: 'Prism' }
+  { id: '1', title: 'Modern 500 Sq Yd Villa', price: 125000000, location: 'DHA Phase 6', city: 'Karachi', type: 'Villa', beds: 5, baths: 6, area: '500 Sq Yd', image: 'https://picsum.photos/seed/k1/800/600', featured: true, phase: '6', yearBuilt: 2022, facing: 'East' },
+  { id: '2', title: 'Luxury Penthouse', price: 45000000, location: 'Emaar Oceanfront', city: 'Karachi', type: 'Apartment', beds: 3, baths: 4, area: '3200 Sq Ft', image: 'https://picsum.photos/seed/k2/800/600', featured: true, phase: '8', yearBuilt: 2023, facing: 'Sea View' },
+  { id: '3', title: 'Corner Plot 250 Sq Yd', price: 35000000, location: 'Bahria Town Karachi', city: 'Karachi', type: 'Plot', beds: 0, baths: 0, area: '250 Sq Yd', image: 'https://picsum.photos/seed/k3/800/600', phase: 'Precinct 1', facing: 'Corner' },
+  { id: '4', title: 'Executive Commercial Office', price: 85000000, location: 'I.I. Chundrigar Road', city: 'Karachi', type: 'Commercial', beds: 0, baths: 2, area: '1500 Sq Ft', image: 'https://picsum.photos/seed/k4/800/600', yearBuilt: 2020 },
+  { id: '5', title: 'Spanish Design House', price: 65000000, location: 'Gulshan-e-Iqbal Block 4', city: 'Karachi', type: 'House', beds: 4, baths: 5, area: '400 Sq Yd', image: 'https://picsum.photos/seed/k5/800/600', phase: '4', yearBuilt: 2021, facing: 'North' },
+  { id: '6', title: 'Sea Facing Apartment', price: 38000000, location: 'Clifton Block 4', city: 'Karachi', type: 'Apartment', beds: 2, baths: 3, area: '1800 Sq Ft', image: 'https://picsum.photos/seed/k6/800/600', phase: '4', yearBuilt: 2019, facing: 'West' },
+  { id: '7', title: 'DHA Phase 8 Elite Villa', price: 145000000, location: 'DHA Phase 8', city: 'Karachi', type: 'Villa', beds: 6, baths: 7, area: '1000 Sq Yd', image: 'https://picsum.photos/seed/k7/800/600', featured: true, phase: '8' },
+  { id: '8', title: 'North Nazimabad Residency', price: 42000000, location: 'North Nazimabad Block L', city: 'Karachi', type: 'House', beds: 4, baths: 4, area: '240 Sq Yd', image: 'https://picsum.photos/seed/k8/800/600', phase: 'L' },
+  { id: '9', title: 'Commercial Plaza Tariq Road', price: 450000000, location: 'Tariq Road', city: 'Karachi', type: 'Commercial', beds: 0, baths: 8, area: '600 Sq Yd', image: 'https://picsum.photos/seed/k9/800/600' },
+  { id: '10', title: 'Modern House PECHS', price: 78000000, location: 'PECHS Block 2', city: 'Karachi', type: 'House', beds: 5, baths: 5, area: '500 Sq Yd', image: 'https://picsum.photos/seed/k10/800/600', phase: '2' },
+  { id: '11', title: 'DHA Phase 5 Residence', price: 72000000, location: 'DHA Phase 5', city: 'Karachi', type: 'House', beds: 4, baths: 4, area: '500 Sq Yd', image: 'https://picsum.photos/seed/k11/800/600', phase: '5' },
+  { id: '12', title: 'Gulistan-e-Johar Apartment', price: 18000000, location: 'Block 15', city: 'Karachi', type: 'Apartment', beds: 3, baths: 3, area: '1400 Sq Ft', image: 'https://picsum.photos/seed/k12/800/600', phase: '15' },
+  { id: '13', title: 'Commercial Plot DHA 6', price: 195000000, location: 'DHA Phase 6', city: 'Karachi', type: 'Plot', beds: 0, baths: 0, area: '200 Sq Yd', image: 'https://picsum.photos/seed/k13/800/600', phase: '6' },
+  { id: '14', title: 'Clifton Beach Villa', price: 210000000, location: 'Clifton Block 2', city: 'Karachi', type: 'Villa', beds: 5, baths: 6, area: '1000 Sq Yd', image: 'https://picsum.photos/seed/k14/800/600', phase: '2' },
+  { id: '15', title: 'Malir Cantt Villa', price: 88000000, location: 'Malir Cantt', city: 'Karachi', type: 'Villa', beds: 4, baths: 4, area: '500 Sq Yd', image: 'https://picsum.photos/seed/k15/800/600', phase: 'Darya Khan' },
+  { id: '16', title: 'KDA Scheme 1 Residence', price: 135000000, location: 'KDA Scheme 1', city: 'Karachi', type: 'House', beds: 5, baths: 5, area: '600 Sq Yd', image: 'https://picsum.photos/seed/k16/800/600' },
+  { id: '17', title: 'Defence View Apartment', price: 15000000, location: 'Defence View Phase 2', city: 'Karachi', type: 'Apartment', beds: 2, baths: 2, area: '1000 Sq Ft', image: 'https://picsum.photos/seed/k17/800/600', phase: '2' },
+  { id: '18', title: 'Karsaz Elite House', price: 188000000, location: 'Karsaz', city: 'Karachi', type: 'House', beds: 6, baths: 6, area: '1000 Sq Yd', image: 'https://picsum.photos/seed/k18/800/600' },
+  { id: '19', title: 'Garden East Commercial Office', price: 55000000, location: 'Garden East', city: 'Karachi', type: 'Commercial', beds: 0, baths: 2, area: '1500 Sq Ft', image: 'https://picsum.photos/seed/k19/800/600' },
+  { id: '20', title: 'Scheme 33 Plot', price: 22000000, location: 'Scheme 33', city: 'Karachi', type: 'Plot', beds: 0, baths: 0, area: '240 Sq Yd', image: 'https://picsum.photos/seed/k20/800/600', phase: 'Teachers Society' },
+  { id: '21', title: 'DHA Phase 2 Extension Villa', price: 92000000, location: 'DHA Phase 2 Ext', city: 'Karachi', type: 'Villa', beds: 4, baths: 4, area: '500 Sq Yd', image: 'https://picsum.photos/seed/k21/800/600', phase: 'Ext' }
 ];
 
 export const AGENTS = [
-  { id: '1', name: 'Zubair Ahmed', company: 'Elite Real Estate', rating: 4.8, phone: '+92 300 1234567', image: 'https://picsum.photos/seed/z1/200/200' },
-  { id: '2', name: 'Saima Khan', company: 'Unique Properties', rating: 4.9, phone: '+92 312 9876543', image: 'https://picsum.photos/seed/s1/200/200' },
-  { id: '3', name: 'Farhan Ali', company: 'Prime Builders', rating: 4.7, phone: '+92 333 4445556', image: 'https://picsum.photos/seed/f1/200/200' }
+  { id: '1', name: 'Zubair Ahmed', company: 'Elite Real Estate Karachi', rating: 4.8, phone: '+92 342 3200070', image: 'https://picsum.photos/seed/kz1/200/200' },
+  { id: '2', name: 'Saima Khan', company: 'STN Estate', rating: 4.9, phone: '+92 342 3200070', image: 'https://picsum.photos/seed/ks1/200/200' },
+  { id: '3', name: 'Farhan Ali', company: 'Defence Properties', rating: 4.7, phone: '+92 342 3200070', image: 'https://picsum.photos/seed/kf1/200/200' }
 ];
 
 export const BLOG_POSTS = [
-  { slug: 'pakistan-real-estate-trends-2024', title: 'Pakistan Real Estate Trends 2024', excerpt: 'An in-depth look at where the market is heading this year.', date: 'Oct 24, 2024', image: 'https://picsum.photos/seed/blog1/800/500' },
-  { slug: 'buying-v-renting-karachi', title: 'Buying vs Renting in Karachi', excerpt: 'Is it better to invest now or wait? We analyze the Clifton market.', date: 'Oct 20, 2024', image: 'https://picsum.photos/seed/blog2/800/500' },
-  { slug: 'islamabad-investment-hotspots', title: 'Islamabad Investment Hotspots', excerpt: 'The top 5 sectors to watch in the capital city.', date: 'Oct 15, 2024', image: 'https://picsum.photos/seed/blog3/800/500' }
+  { slug: 'karachi-real-estate-trends-2024', title: 'Karachi Real Estate Trends 2024', excerpt: 'An in-depth look at where the Karachi market is heading this year, focusing on DHA and Bahria Town.', date: 'Oct 24, 2024', image: 'https://picsum.photos/seed/kblog1/800/500' },
+  { slug: 'clifton-vs-dha-investment', title: 'Clifton vs DHA Investment', excerpt: 'Is it better to invest in Clifton or DHA? We analyze the rental yields and growth potential.', date: 'Oct 20, 2024', image: 'https://picsum.photos/seed/kblog2/800/500' },
+  { slug: 'bahria-town-karachi-expansion', title: 'Bahria Town Karachi Expansion', excerpt: 'The latest precincts to watch in the sprawling Bahria Town Karachi.', date: 'Oct 15, 2024', image: 'https://picsum.photos/seed/kblog3/800/500' }
 ];

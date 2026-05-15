@@ -37,8 +37,8 @@ export default function ListPropertyPage() {
     setLoading(false);
     setStep(5); // Success state
     toast({
-      title: "Listing Submitted Successfully!",
-      description: "Our review team will verify your property within 12 hours.",
+      title: "Karachi Listing Submitted!",
+      description: "Our Karachi review team will verify your property within 6 hours.",
     });
   };
 
@@ -70,7 +70,7 @@ export default function ListPropertyPage() {
                 <div className="space-y-2">
                   <Badge className="bg-primary/20 text-primary border-primary/20 px-4 py-1">Step {step} of 4</Badge>
                   <h2 className="text-4xl font-black font-headline tracking-tighter">
-                    {step === 1 && "Property Location"}
+                    {step === 1 && "Karachi Location"}
                     {step === 2 && "Property Features"}
                     {step === 3 && "Visuals & Description"}
                     {step === 4 && "Contact Details"}
@@ -91,15 +91,11 @@ export default function ListPropertyPage() {
                       ))}
                     </div>
                     <div className="space-y-4">
-                      <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Select City</label>
-                      <select className="w-full bg-background border-2 border-primary/10 h-14 rounded-xl px-4 font-bold text-lg focus:outline-none focus:border-primary">
-                        <option>Karachi</option>
-                        <option>Lahore</option>
-                        <option>Islamabad</option>
-                      </select>
+                      <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Region (Karachi Only)</label>
+                      <Badge className="w-full bg-primary/10 text-primary border-primary/20 py-4 rounded-xl text-lg font-black justify-center">KARACHI</Badge>
                     </div>
                     <Input 
-                      placeholder="Specific Society / Phase (e.g. DHA Phase 8)" 
+                      placeholder="Society / Phase (e.g. DHA Phase 8 or Bahria Town)" 
                       className="h-14 rounded-xl bg-background border-2 border-primary/10 font-bold"
                     />
                   </div>
@@ -121,7 +117,7 @@ export default function ListPropertyPage() {
                     </div>
                     <div className="space-y-2">
                       <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Asking Price (PKR)</label>
-                      <Input placeholder="2.5 Crore" className="h-14 bg-background border-2 border-primary/10" />
+                      <Input placeholder="e.g. 2.5 Crore" className="h-14 bg-background border-2 border-primary/10" />
                     </div>
                   </div>
                 )}
@@ -132,12 +128,12 @@ export default function ListPropertyPage() {
                       <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
                         <Camera className="text-primary w-8 h-8" />
                       </div>
-                      <p className="font-bold text-xl">Upload Property Photos</p>
-                      <p className="text-muted-foreground text-sm">Drag and drop up to 15 high-quality images.</p>
+                      <p className="font-bold text-xl">Upload Karachi Property Photos</p>
+                      <p className="text-muted-foreground text-sm">Drag and drop high-quality images of the property.</p>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Detailed Description</label>
-                      <Textarea placeholder="Describe the unique features, view, and nearby amenities..." className="min-h-[150px] bg-background border-2 border-primary/10" />
+                      <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Listing Description</label>
+                      <Textarea placeholder="Describe the view, society security, and nearby Karachi landmarks..." className="min-h-[150px] bg-background border-2 border-primary/10" />
                     </div>
                   </div>
                 )}
@@ -145,16 +141,16 @@ export default function ListPropertyPage() {
                 {step === 4 && (
                   <div className="space-y-6 animate-in fade-in slide-in-from-right-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Your Full Name</label>
-                      <Input placeholder="Muhammad Ali" className="h-14 bg-background border-2 border-primary/10 font-bold" />
+                      <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Contact Name</label>
+                      <Input placeholder="Muhammad Ahmed" className="h-14 bg-background border-2 border-primary/10 font-bold" />
                     </div>
                     <div className="space-y-2">
                       <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">WhatsApp Number</label>
                       <Input placeholder="+92 3XX XXXXXXX" className="h-14 bg-background border-2 border-primary/10 font-bold" />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Email Address</label>
-                      <Input type="email" placeholder="ali@example.com" className="h-14 bg-background border-2 border-primary/10 font-bold" />
+                      <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Email (Optional)</label>
+                      <Input type="email" placeholder="ahmed@example.pk" className="h-14 bg-background border-2 border-primary/10 font-bold" />
                     </div>
                   </div>
                 )}
@@ -193,11 +189,11 @@ export default function ListPropertyPage() {
               <div className="w-32 h-32 bg-primary rounded-full flex items-center justify-center mx-auto shadow-2xl shadow-primary/40">
                 <CheckCircle2 className="w-16 h-16 text-background" />
               </div>
-              <h1 className="text-5xl font-black font-headline">Listing <span className="gradient-gold">Submitted!</span></h1>
-              <p className="text-xl text-muted-foreground max-w-lg mx-auto">Your property is now under review. Our specialized team will reach out to you within 12 hours for verification.</p>
+              <h1 className="text-5xl font-black font-headline">Listing <span className="gradient-gold">Verified!</span></h1>
+              <p className="text-xl text-muted-foreground max-w-lg mx-auto">Your Karachi property is now in our verification queue. Expect a call from our Karachi office shortly.</p>
               <div className="flex gap-4 justify-center">
                 <Link href="/"><Button className="h-12 px-8 bg-muted rounded-xl font-bold">Back to Home</Button></Link>
-                <Link href="/marketplace"><Button className="h-12 px-8 bg-primary text-background rounded-xl font-bold">Browse Listings</Button></Link>
+                <Link href="/marketplace"><Button className="h-12 px-8 bg-primary text-background rounded-xl font-bold">Marketplace</Button></Link>
               </div>
             </div>
           )}

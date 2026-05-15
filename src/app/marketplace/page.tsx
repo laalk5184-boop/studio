@@ -40,7 +40,6 @@ type SortOption = 'newest' | 'price-low' | 'price-high' | 'area';
 
 export default function MarketplacePage() {
   const [search, setSearch] = useState('');
-  const [cityFilter, setCityFilter] = useState('All');
   const [typeFilter, setTypeFilter] = useState('All');
   const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
   const [sortBy, setSortBy] = useState<SortOption>('newest');
@@ -48,9 +47,8 @@ export default function MarketplacePage() {
   const filtered = useMemo(() => {
     let result = PROPERTIES.filter(p => {
       const matchSearch = p.title.toLowerCase().includes(search.toLowerCase()) || p.location.toLowerCase().includes(search.toLowerCase());
-      const matchCity = cityFilter === 'All' || p.city === cityFilter;
       const matchType = typeFilter === 'All' || p.type === typeFilter;
-      return matchSearch && matchCity && matchType;
+      return matchSearch && matchType;
     });
 
     if (sortBy === 'price-low') {
@@ -68,7 +66,7 @@ export default function MarketplacePage() {
     }
 
     return result;
-  }, [search, cityFilter, typeFilter, sortBy]);
+  }, [search, typeFilter, sortBy]);
 
   const sortLabels: Record<SortOption, string> = {
     'newest': 'Newest First',
@@ -80,17 +78,10 @@ export default function MarketplacePage() {
   const FilterContent = () => (
     <div className="space-y-10">
       <div className="space-y-4">
-        <h4 className="text-sm font-black uppercase tracking-widest text-primary">City</h4>
+        <h4 className="text-sm font-black uppercase tracking-widest text-primary">Location</h4>
         <div className="flex flex-col gap-2">
-          {['All', 'Karachi', 'Lahore', 'Islamabad'].map(city => (
-            <button 
-              key={city} 
-              onClick={() => setCityFilter(city)}
-              className={`flex justify-between items-center p-3 rounded-xl transition-all font-bold ${cityFilter === city ? 'bg-primary text-background' : 'hover:bg-muted text-muted-foreground'}`}
-            >
-              {city} {cityFilter === city && <Check className="w-4 h-4" />}
-            </button>
-          ))}
+          <Badge className="bg-primary text-background justify-center py-2 rounded-xl font-bold">Karachi (Active)</Badge>
+          <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest text-center mt-2">Serving Only Karachi</p>
         </div>
       </div>
 
@@ -110,8 +101,8 @@ export default function MarketplacePage() {
       </div>
 
       <div className="p-8 rounded-[2rem] bg-primary/10 border border-primary/20 space-y-6">
-        <h3 className="text-2xl font-black font-headline">Need Expert Advice?</h3>
-        <p className="text-muted-foreground text-sm font-medium">Connect with our top regional experts for a free consultation.</p>
+        <h3 className="text-2xl font-black font-headline">Karachi Expert Advice</h3>
+        <p className="text-muted-foreground text-sm font-medium">Connect with our top regional experts for a free Karachi property consultation.</p>
         <Link href="/contact" className="block">
           <Button className="w-full bg-primary text-background font-black rounded-xl h-12">Contact Agent</Button>
         </Link>
@@ -127,7 +118,7 @@ export default function MarketplacePage() {
           <div className="flex-1 max-w-2xl relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
             <Input 
-              placeholder="Search properties by area, project or developer..." 
+              placeholder="Search Karachi properties (e.g. DHA Phase 8, Bahria)..." 
               className="pl-12 h-12 rounded-full border-primary/20 bg-background/50 text-lg" 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -179,7 +170,7 @@ export default function MarketplacePage() {
         {/* Main Content */}
         <div className="flex-1 space-y-8">
           <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-black font-headline">{filtered.length} Properties <span className="text-primary">Found</span></h1>
+            <h1 className="text-3xl font-black font-headline">{filtered.length} Karachi Properties <span className="text-primary">Found</span></h1>
             <div className="flex items-center gap-4 text-sm font-bold text-muted-foreground">
               Sort by: 
               <DropdownMenu>
@@ -216,37 +207,10 @@ export default function MarketplacePage() {
                 <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6 floating">
                   <MapPin className="w-10 h-10 text-primary" />
                 </div>
-                <h3 className="text-3xl font-black font-headline italic">Interactive Map View</h3>
-                <p className="text-muted-foreground">Currently displaying {filtered.length} property clusters in Karachi, Lahore, and Islamabad. Full GIS integration pending.</p>
+                <h3 className="text-3xl font-black font-headline italic">Karachi GIS View</h3>
+                <p className="text-muted-foreground">Currently displaying {filtered.length} property clusters in Karachi hotspots: DHA, Bahria, and Clifton.</p>
                 <Button onClick={() => setViewMode('grid')} className="bg-primary text-background font-black rounded-xl">Switch to Grid View</Button>
               </div>
-              
-              {/* Mock Map Pins */}
-              {filtered.slice(0, 5).map((p, i) => (
-                <div 
-                  key={p.id} 
-                  className="absolute animate-pulse"
-                  style={{ 
-                    top: `${20 + i * 15}%`, 
-                    left: `${30 + i * 12}%` 
-                  }}
-                >
-                  <div className="bg-primary text-background px-3 py-1 rounded-full text-xs font-black shadow-xl scale-110">
-                    PKR {(p.price / 10000000).toFixed(1)} Cr
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {filtered.length === 0 && (
-            <div className="py-32 text-center space-y-6">
-              <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto opacity-30">
-                <Search className="w-12 h-12" />
-              </div>
-              <h2 className="text-2xl font-black font-headline uppercase tracking-widest">No Matches Found</h2>
-              <p className="text-muted-foreground max-w-md mx-auto">Try adjusting your filters or searching for a broader area in Karachi, Lahore, or Islamabad.</p>
-              <Button onClick={() => { setSearch(''); setCityFilter('All'); setTypeFilter('All'); }} className="bg-primary text-background font-black rounded-xl">Clear All Filters</Button>
             </div>
           )}
         </div>
@@ -262,7 +226,7 @@ function PropertyItem({ property }: { property: Property }) {
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image src={property.image} alt={property.title} fill className="object-cover group-hover:scale-110 transition-transform duration-1000" />
           <div className="absolute top-4 left-4">
-            <Badge className="bg-primary text-background font-black uppercase">{property.city}</Badge>
+            <Badge className="bg-primary text-background font-black uppercase">Karachi</Badge>
           </div>
           <button 
             onClick={(e) => { e.preventDefault(); }}
@@ -271,7 +235,7 @@ function PropertyItem({ property }: { property: Property }) {
             <Heart className="w-5 h-5" />
           </button>
           <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/90 to-transparent">
-            <p className="text-primary font-black text-2xl">PKR {(property.price / 1000000).toFixed(1)}M</p>
+            <p className="text-primary font-black text-2xl">PKR {(property.price / 10000000).toFixed(2)} Cr</p>
           </div>
         </div>
         <div className="p-6 space-y-4">

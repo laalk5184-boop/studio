@@ -26,19 +26,18 @@ export default function ContactPage() {
       toast({
         variant: "destructive",
         title: "Missing Information",
-        description: "Please provide at least your name and phone number.",
+        description: "Please provide your name and phone number for our Karachi team.",
       });
       return;
     }
 
     setIsSubmitting(true);
-    // Simulate network delay
     await new Promise(resolve => setTimeout(resolve, 1500));
     setIsSubmitting(false);
     
     toast({
-      title: "Message Received",
-      description: `Thank you ${formData.name}, we'll get back to you within 2 hours.`,
+      title: "Karachi Office Notified",
+      description: `Thank you ${formData.name}, a Karachi consultant will call you within 1 hour.`,
     });
     
     setFormData({ name: '', phone: '', subject: '', message: '' });
@@ -61,23 +60,23 @@ export default function ContactPage() {
         <div className="grid lg:grid-cols-2 gap-20 items-start">
           <div className="space-y-12">
             <div className="space-y-6">
-              <h1 className="text-7xl font-black font-headline tracking-tighter">Get in <span className="gradient-gold">Touch</span></h1>
-              <p className="text-xl text-muted-foreground">Whether you're looking to buy your dream home or sell a premium property, our team is ready to provide elite assistance.</p>
+              <h1 className="text-7xl font-black font-headline tracking-tighter">Karachi <span className="gradient-gold">Office</span></h1>
+              <p className="text-xl text-muted-foreground">The most trusted property dealer in Karachi. Visit our DHA headquarters or reach out via our specialized regional lines.</p>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-8">
-              <ContactInfo icon={Phone} title="Call Support" detail="+92 342 3200070" sub="24/7 Priority Line" />
-              <ContactInfo icon={Mail} title="Email Us" detail="office@uniqueproperty.pk" sub="Response in 2h" />
-              <ContactInfo icon={MapPin} title="Headquarters" detail="DHA Phase 8, Karachi" sub="Visit our lounge" />
+              <ContactInfo icon={Phone} title="Karachi Support" detail="+92 342 3200070" sub="24/7 Priority Line" />
+              <ContactInfo icon={Mail} title="Email Us" detail="office@stnestate.pk" sub="Karachi Response Team" />
+              <ContactInfo icon={MapPin} title="DHA Headquarters" detail="DHA Phase 6, Karachi" sub="Visit our lounge" />
               <ContactInfo icon={Clock} title="Business Hours" detail="09:00 - 21:00" sub="Mon - Sat" />
             </div>
 
             <div className="p-10 glass rounded-[2.5rem] border-primary/10 space-y-6">
-              <h4 className="text-2xl font-black font-headline italic">Direct WhatsApp Support</h4>
-              <p className="text-muted-foreground font-medium">Instantly connect with a regional expert for a free valuation or consultation.</p>
+              <h4 className="text-2xl font-black font-headline italic">Karachi WhatsApp Support</h4>
+              <p className="text-muted-foreground font-medium">Instantly connect with a Karachi expert for a free valuation or consultation.</p>
               <Button size="lg" className="w-full bg-green-500 hover:bg-green-600 text-white font-black rounded-xl h-14" asChild>
                 <a href="https://wa.me/923423200070" target="_blank">
-                  <MessageSquare className="w-6 h-6 mr-3" /> Chat on WhatsApp
+                  <MessageSquare className="w-6 h-6 mr-3" /> Chat with Karachi Office
                 </a>
               </Button>
             </div>
@@ -86,8 +85,8 @@ export default function ContactPage() {
           <Card className="glass border-primary/10 rounded-[3rem] overflow-hidden">
             <CardContent className="p-12 space-y-8">
               <div className="space-y-2">
-                <h3 className="text-3xl font-black font-headline">Send us a <span className="text-primary">Direct Message</span></h3>
-                <p className="text-muted-foreground text-sm font-bold uppercase tracking-widest">Confidential & Encrypted</p>
+                <h3 className="text-3xl font-black font-headline">Karachi <span className="text-primary">Inquiry</span></h3>
+                <p className="text-muted-foreground text-sm font-bold uppercase tracking-widest">DHA & Bahria Specialists</p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -129,7 +128,7 @@ export default function ContactPage() {
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
-                    placeholder="How can we help you today?" 
+                    placeholder="How can our Karachi office help you?" 
                     className="min-h-[150px] bg-background/50 border-primary/10 rounded-xl font-bold" 
                   />
                 </div>
@@ -141,7 +140,7 @@ export default function ContactPage() {
                   {isSubmitting ? (
                     <>Processing <Loader2 className="ml-2 w-5 h-5 animate-spin" /></>
                   ) : (
-                    <>Send Inquiry <Send className="ml-2 w-5 h-5" /></>
+                    <>Send to Karachi Office <Send className="ml-2 w-5 h-5" /></>
                   )}
                 </Button>
               </form>
