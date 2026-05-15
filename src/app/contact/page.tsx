@@ -8,8 +8,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
-import { Phone, Mail, MapPin, Clock, Send, MessageSquare, Loader2 } from 'lucide-react';
+import { Phone, MapPin, Clock, Send, MessageSquare, Loader2 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { SocialLinks } from '@/components/SocialLinks';
+import { Footer } from '@/components/Footer';
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -49,14 +51,15 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <nav className="glass py-6 px-6 border-b border-primary/10">
+    <div className="min-h-screen bg-background flex flex-col">
+      <nav className="glass py-6 px-6 border-b border-primary/10 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Logo />
+          <Link href="/"><Button variant="ghost" className="font-bold">Home</Button></Link>
         </div>
       </nav>
 
-      <div className="max-w-7xl mx-auto px-6 py-20">
+      <div className="max-w-7xl mx-auto px-6 py-20 flex-1">
         <div className="grid lg:grid-cols-2 gap-20 items-start">
           <div className="space-y-12">
             <div className="space-y-6">
@@ -70,14 +73,17 @@ export default function ContactPage() {
               <ContactInfo icon={Clock} title="Business Hours" detail="09:00 - 21:00" sub="Mon - Sat" />
             </div>
 
-            <div className="p-10 glass rounded-[2.5rem] border-primary/10 space-y-6">
-              <h4 className="text-2xl font-black font-headline italic">Karachi WhatsApp Support</h4>
-              <p className="text-muted-foreground font-medium">Instantly connect with a Karachi expert for a free valuation or consultation.</p>
-              <Button size="lg" className="w-full bg-green-500 hover:bg-green-600 text-white font-black rounded-xl h-14" asChild>
-                <a href="https://wa.me/923423200070" target="_blank">
-                  <MessageSquare className="w-6 h-6 mr-3" /> Chat with Karachi Office
-                </a>
-              </Button>
+            <div className="p-10 glass rounded-[2.5rem] border-primary/10 space-y-8">
+              <h4 className="text-2xl font-black font-headline italic">Follow Us</h4>
+              <p className="text-muted-foreground font-medium">Get the latest Karachi property deals and market trends delivered to your feed.</p>
+              <SocialLinks />
+              <div className="pt-6">
+                <Button size="lg" className="w-full bg-green-500 hover:bg-green-600 text-white font-black rounded-xl h-14" asChild>
+                  <a href="https://wa.me/923423200070" target="_blank">
+                    <MessageSquare className="w-6 h-6 mr-3" /> Chat with Karachi Office
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
 
@@ -147,6 +153,7 @@ export default function ContactPage() {
           </Card>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

@@ -19,7 +19,6 @@ import {
   Heart, 
   Home, 
   X,
-  Check,
   Star
 } from 'lucide-react';
 import {
@@ -36,6 +35,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import Image from 'next/image';
+import { Footer } from '@/components/Footer';
 
 type SortOption = 'newest' | 'price-low' | 'price-high' | 'area';
 
@@ -112,7 +112,7 @@ export default function MarketplacePage() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       <nav className="glass sticky top-0 z-50 py-4 px-6 border-b border-primary/10">
         <div className="max-w-[1600px] mx-auto flex justify-between items-center gap-8">
           <Logo />
@@ -162,7 +162,7 @@ export default function MarketplacePage() {
         </div>
       </nav>
 
-      <div className="max-w-[1600px] mx-auto px-6 py-12 flex gap-12">
+      <div className="max-w-[1600px] mx-auto px-6 py-12 flex gap-12 flex-1">
         {/* Sidebar Filters */}
         <aside className="w-80 hidden xl:block shrink-0">
           <FilterContent />
@@ -216,6 +216,7 @@ export default function MarketplacePage() {
           )}
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

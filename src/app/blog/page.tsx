@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Calendar, ArrowRight, Tag } from 'lucide-react';
 import Image from 'next/image';
+import { Footer } from '@/components/Footer';
 
 export default function BlogPage() {
   return (
@@ -38,7 +39,7 @@ export default function BlogPage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
           {BLOG_POSTS.map((post, idx) => (
             <Link key={post.slug} href={`/blog/${post.slug}`}>
-              <Card className={`glass border-primary/10 overflow-hidden group tilt-card h-full flex flex-col ${idx === 0 ? 'md:col-span-2 lg:col-span-2' : ''}`}>
+              <Card className={`glass border-primary/10 overflow-hidden group h-full flex flex-col tilt-card ${idx === 0 ? 'md:col-span-2 lg:col-span-2' : ''}`}>
                 <div className={`relative ${idx === 0 ? 'aspect-[21/9]' : 'aspect-video'} overflow-hidden`}>
                   <Image src={post.image} alt={post.title} fill className="object-cover group-hover:scale-105 transition-transform duration-1000" />
                   <div className="absolute top-4 left-4">
@@ -62,6 +63,7 @@ export default function BlogPage() {
           ))}
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

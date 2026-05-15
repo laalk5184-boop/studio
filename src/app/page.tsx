@@ -9,7 +9,6 @@ import {
   MapPin, 
   Home, 
   ArrowRight, 
-  Phone, 
   MessageSquare, 
   Heart,
   TrendingUp,
@@ -34,9 +33,9 @@ import { TypingEffect } from '@/components/TypingEffect';
 import { PROPERTIES, BLOG_POSTS } from '@/app/data/mock-data';
 import { TrustCounters } from '@/components/TrustCounters';
 import { ServiceCard } from '@/components/ServiceCard';
-import { TestimonialCarousel } from '@/components/TestimonialCarousel';
 import { toast } from '@/hooks/use-toast';
 import { Toaster } from '@/components/ui/toaster';
+import { Footer } from '@/components/Footer';
 
 interface HeroParticle {
   left: string;
@@ -109,7 +108,7 @@ export default function HomePage() {
           <div className="hidden lg:flex items-center gap-10 text-[11px] font-black uppercase tracking-[0.2em]">
             <Link href="/marketplace" className="hover:text-secondary transition-colors">Marketplace</Link>
             <Link href="/agents" className="hover:text-secondary transition-colors">Agents</Link>
-            <Link href="/blog" className="hover:text-secondary transition-colors">Articles</Link>
+            <Link href="/blog" className="hover:text-secondary transition-colors">Latest Articles</Link>
             <Link href="/contact" className="hover:text-secondary transition-colors">Contact</Link>
             <Link href="/list-property">
               <Button className="bg-primary text-primary-foreground font-black rounded-full px-8 hover:scale-105 transition-all shadow-xl shadow-primary/20 pulse-hover">
@@ -276,39 +275,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-primary text-primary-foreground pt-24 pb-12 px-6 border-t border-white/5">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-4 gap-16 mb-20">
-          <div className="lg:col-span-2 space-y-8">
-            <Logo />
-            <p className="text-primary-foreground/60 text-lg max-w-md font-medium leading-relaxed italic">
-              "Redefining real estate excellence in Karachi. From the golden sands of Clifton to the prime phases of DHA."
-            </p>
-          </div>
-          <div className="space-y-6">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary">Regions</h4>
-            <ul className="space-y-3 text-sm font-bold opacity-80">
-              <li><Link href="/marketplace" className="hover:text-secondary">DHA Karachi</Link></li>
-              <li><Link href="/marketplace" className="hover:text-secondary">Bahria Town</Link></li>
-              <li><Link href="/marketplace" className="hover:text-secondary">Clifton</Link></li>
-              <li><Link href="/marketplace" className="hover:text-secondary">Emaar Oceanfront</Link></li>
-            </ul>
-          </div>
-          <div className="space-y-6">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary">Inquiries</h4>
-            <div className="space-y-4">
-              <p className="text-3xl font-black tracking-tighter">+92 342 3200070</p>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-black uppercase tracking-[0.3em] opacity-40">
-          <span>© 2024 STN ESTATE (KARACHI). ALL RIGHTS RESERVED.</span>
-          <div className="flex gap-10">
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
       <a href="https://wa.me/923423200070" target="_blank" className="fixed bottom-8 right-8 z-50 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white shadow-3xl hover:scale-110 transition-transform pulse-hover">
         <MessageSquare className="w-8 h-8" />
