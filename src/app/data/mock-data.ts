@@ -47,7 +47,28 @@ export const AGENTS = [
 ];
 
 export const BLOG_POSTS = [
-  { slug: 'karachi-real-estate-trends-2024', title: 'Karachi Real Estate Trends 2024', excerpt: 'An in-depth look at where the Karachi market is heading this year, focusing on DHA and Bahria Town.', date: 'Oct 24, 2024', image: 'https://picsum.photos/seed/kblog1/800/500' },
-  { slug: 'clifton-vs-dha-investment', title: 'Clifton vs DHA Investment', excerpt: 'Is it better to invest in Clifton or DHA? We analyze the rental yields and growth potential.', date: 'Oct 20, 2024', image: 'https://picsum.photos/seed/kblog2/800/500' },
-  { slug: 'bahria-town-karachi-expansion', title: 'Bahria Town Karachi Expansion', excerpt: 'The latest precincts to watch in the sprawling Bahria Town Karachi.', date: 'Oct 15, 2024', image: 'https://picsum.photos/seed/kblog3/800/500' }
+  { 
+    slug: 'buy-property-dha-karachi-complete-guide-2025', 
+    title: 'How to Buy Property in DHA Karachi – Complete Guide 2025', 
+    excerpt: 'A comprehensive 7-step guide to navigating the legal and financial landscape of DHA Karachi property acquisition.', 
+    date: 'Feb 15, 2025', 
+    image: 'https://picsum.photos/seed/blog-dha/800/500',
+    category: 'Legal Advice'
+  },
+  { 
+    slug: 'best-locations-invest-karachi-2025', 
+    title: 'Top 10 Best Locations to Invest in Karachi 2025', 
+    excerpt: 'Detailed analysis of the high-ROI zones in Karachi, from DHA Phase 8 to the burgeoning Bahria Town precincts.', 
+    date: 'Feb 10, 2025', 
+    image: 'https://picsum.photos/seed/blog-invest/800/500',
+    category: 'Investment'
+  },
+  { 
+    slug: 'property-investment-vs-bank-savings', 
+    title: 'Property Investment vs Bank Savings – Which is Better?', 
+    excerpt: 'Comparing long-term returns, tax benefits, and risk profiles of real estate vs traditional bank savings in Pakistan.', 
+    date: 'Feb 05, 2025', 
+    image: 'https://picsum.photos/seed/blog-vs/800/500',
+    category: 'Market Trends'
+  }
 ];
