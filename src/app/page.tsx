@@ -30,16 +30,25 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Logo } from '@/components/Logo';
 import { TypingEffect } from '@/components/TypingEffect';
-import { PROPERTIES, AGENTS, Property } from '@/app/data/mock-data';
+import { PROPERTIES } from '@/app/data/mock-data';
 import { TrustCounters } from '@/components/TrustCounters';
 import { ServiceCard } from '@/components/ServiceCard';
 import { TestimonialCarousel } from '@/components/TestimonialCarousel';
 import { toast } from '@/hooks/use-toast';
 import { Toaster } from '@/components/ui/toaster';
 
+interface HeroParticle {
+  left: string;
+  width: string;
+  height: string;
+  top: string;
+  duration: string;
+}
+
 export default function HomePage() {
   const [scrolled, setScrolled] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [heroParticles, setHeroParticles] = useState<HeroParticle[]>([]);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -59,6 +68,16 @@ export default function HomePage() {
 
     const saved = localStorage.getItem('unique_favs');
     if (saved) setFavorites(JSON.parse(saved));
+
+    // Hydration-safe particle generation
+    const generatedParticles = Array.from({ length: 15 }).map(() => ({
+      left: `${Math.random() * 100}%`,
+      width: `${Math.random() * 4 + 2}px`,
+      height: `${Math.random() * 4 + 2}px`,
+      top: `${Math.random() * 100}%`,
+      duration: `${Math.random() * 10 + 10}s`
+    }));
+    setHeroParticles(generatedParticles);
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -134,16 +153,16 @@ export default function HomePage() {
 
         {/* Floating Particles */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {Array.from({ length: 15 }).map((_, i) => (
+          {heroParticles.map((particle, i) => (
             <div 
               key={i} 
               className="particle" 
               style={{ 
-                left: `${Math.random() * 100}%`, 
-                width: `${Math.random() * 4 + 2}px`,
-                height: `${Math.random() * 4 + 2}px`,
-                top: `${Math.random() * 100}%`,
-                '--duration': `${Math.random() * 10 + 10}s` 
+                left: particle.left, 
+                width: particle.width,
+                height: particle.height,
+                top: particle.top,
+                '--duration': particle.duration 
               } as any}
             />
           ))}
@@ -312,7 +331,7 @@ export default function HomePage() {
   );
 }
 
-function PropertyCard({ property, isFavorite, onToggleFav }: { property: Property, isFavorite: boolean, onToggleFav: () => void }) {
+function PropertyCard({ property, isFavorite, onToggleFav }: { property: any, isFavorite: boolean, onToggleFav: () => void }) {
   return (
     <Card className="tilt-card glass-dark dark group rounded-[2rem] overflow-hidden">
       <div className="relative aspect-[4/3] overflow-hidden">
