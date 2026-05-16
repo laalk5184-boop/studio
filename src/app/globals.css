@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -117,6 +118,7 @@
 }
 
 .pulse-hover:hover {
+  @apply ring-4 ring-secondary/20;
   animation: pulse 2s infinite;
 }
 
@@ -124,4 +126,9 @@
   0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
   70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
   100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+.pt-nav {
+  /* Offset for sticky navbar */
+  padding-top: 0; 
 }

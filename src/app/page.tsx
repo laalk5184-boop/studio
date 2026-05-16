@@ -5,18 +5,13 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { 
-  Search, 
   MapPin, 
   Home, 
   ArrowRight, 
-  MessageSquare, 
   Heart,
   TrendingUp,
   ShieldCheck,
-  Users,
   Star,
-  ChevronRight,
-  Menu,
   Sparkles,
   Building2,
   Gem,
@@ -28,10 +23,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import { Logo } from '@/components/Logo';
 import { TypingEffect } from '@/components/TypingEffect';
 import { PROPERTIES, BLOG_POSTS } from '@/app/data/mock-data';
-import { TrustCounters } from '@/components/TrustCounters';
 import { ServiceCard } from '@/components/ServiceCard';
 import { toast } from '@/hooks/use-toast';
 import { Footer } from '@/components/Footer';
@@ -45,14 +38,10 @@ interface HeroParticle {
 }
 
 export default function HomePage() {
-  const [scrolled, setScrolled] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [heroParticles, setHeroParticles] = useState<HeroParticle[]>([]);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -76,7 +65,6 @@ export default function HomePage() {
     setHeroParticles(generatedParticles);
     
     return () => {
-      window.removeEventListener('scroll', handleScroll);
       observer.disconnect();
     };
   }, []);
@@ -91,39 +79,17 @@ export default function HomePage() {
       title: favorites.includes(id) ? "Removed from Favorites" : "Added to Favorites",
       description: "Saved to your exclusive collection.",
     });
+    // Dispatch storage event for navbar count sync
+    window.dispatchEvent(new Event('storage'));
   };
 
   const featuredProperties = PROPERTIES.filter(p => p.featured).slice(0, 6);
   const latestArticles = BLOG_POSTS.slice(0, 6);
 
   return (
-    <main className="relative min-h-screen bg-background text-foreground selection:bg-secondary/30">
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'glass py-3 shadow-lg' : 'bg-transparent py-6'}`}>
-        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          <Logo />
-
-          <div className="hidden lg:flex items-center gap-10 text-[11px] font-black uppercase tracking-[0.2em]">
-            <Link href="/marketplace" className="hover:text-secondary transition-colors">Marketplace</Link>
-            <Link href="/favorites" className="hover:text-secondary transition-colors flex items-center gap-1">
-               Saved {favorites.length > 0 && <Badge className="h-4 w-4 p-0 flex items-center justify-center text-[8px] bg-red-500">{favorites.length}</Badge>}
-            </Link>
-            <Link href="/blog" className="hover:text-secondary transition-colors">Latest Articles</Link>
-            <Link href="/contact" className="hover:text-secondary transition-colors">Contact</Link>
-            <Link href="/list-property">
-              <Button className="bg-primary text-primary-foreground font-black rounded-full px-8 hover:scale-105 transition-all shadow-xl shadow-primary/20 pulse-hover">
-                Sell Property
-              </Button>
-            </Link>
-          </div>
-
-          <Button variant="ghost" size="icon" className="lg:hidden">
-            <Menu className="w-6 h-6" />
-          </Button>
-        </div>
-      </nav>
-
+    <main className="relative min-h-screen bg-background text-foreground">
       {/* Hero Section */}
-      <header className="relative h-[95vh] flex items-center justify-center overflow-hidden">
+      <header className="relative h-[100vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image 
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920" 
@@ -151,7 +117,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto space-y-12">
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto space-y-12 mt-12">
           <div className="reveal">
             <Badge className="bg-secondary/20 text-secondary border-secondary/20 px-6 py-1.5 rounded-full uppercase tracking-[0.3em] font-black text-[9px] mb-8">
               <Sparkles className="w-3 h-3 mr-2 animate-pulse" />
@@ -186,7 +152,7 @@ export default function HomePage() {
       </header>
 
       {/* Featured Properties */}
-      <section className="py-24 px-6 max-w-7xl mx-auto space-y-16">
+      <section id="properties" className="py-24 px-6 max-w-7xl mx-auto space-y-16">
         <div className="reveal flex flex-col md:flex-row justify-between items-end gap-8">
           <div className="space-y-4">
             <h2 className="text-4xl md:text-6xl font-black font-headline tracking-tighter">Karachi <span className="gradient-gold">2026 Exclusives</span></h2>
@@ -208,8 +174,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Services */}
-      <section className="py-24 bg-muted/30 px-6">
+      {/* Services/About Brief */}
+      <section id="about" className="py-24 bg-muted/30 px-6">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="reveal"><ServiceCard title="2026 DHA Strategy" icon={ShieldCheck} description="Expert procurement for 2026 high-yield properties in DHA Phases." /></div>
           <div className="reveal"><ServiceCard title="2026 Bahria ROI" icon={TrendingUp} description="Strategic 2026 precinct analysis for high-growth zones." /></div>
@@ -319,9 +285,11 @@ function PropertyCard({ property, isFavorite, onToggleFav }: { property: any, is
               2026 Details
             </Button>
           </Link>
-          <Button className="col-span-1 h-12 bg-secondary text-background font-black rounded-xl text-[10px] uppercase tracking-widest">
-            Contact
-          </Button>
+          <Link href="/contact" className="col-span-1">
+            <Button className="w-full h-12 bg-secondary text-background font-black rounded-xl text-[10px] uppercase tracking-widest">
+              Contact
+            </Button>
+          </Link>
         </div>
       </CardContent>
     </Card>

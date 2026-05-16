@@ -3,7 +3,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Logo } from '@/components/Logo';
 import { BLOG_POSTS } from '@/app/data/mock-data';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -13,16 +12,7 @@ import { Footer } from '@/components/Footer';
 
 export default function BlogPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <nav className="glass sticky top-0 z-50 py-4 px-6 border-b border-primary/10">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Logo />
-          <Link href="/contact">
-            <Button className="bg-primary text-background font-black rounded-full">Request 2026 Valuation</Button>
-          </Link>
-        </div>
-      </nav>
-
+    <div className="min-h-screen bg-background pt-24">
       <div className="max-w-7xl mx-auto px-6 py-20 space-y-16">
         <div className="flex flex-col md:flex-row justify-between items-end gap-8">
           <div className="space-y-4">

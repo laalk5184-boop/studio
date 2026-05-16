@@ -2,8 +2,6 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -24,16 +22,13 @@ export default function ContactPage() {
     message: ''
   });
 
-  // Check network status
   useEffect(() => {
     const updateStatus = () => setIsOffline(!navigator.onLine);
     window.addEventListener('online', updateStatus);
     window.addEventListener('offline', updateStatus);
     
-    // Auto-sync pending forms when coming online
     if (navigator.onLine) {
       syncPendingForms(async (item) => {
-        // Mock sync logic
         console.log("Syncing offline form:", item);
       });
     }
@@ -68,7 +63,6 @@ export default function ContactPage() {
       return;
     }
 
-    // Performance: Fast submission target (< 500ms)
     await new Promise(resolve => setTimeout(resolve, 400));
     setIsSubmitting(false);
     
@@ -86,14 +80,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <nav className="glass py-6 px-6 border-b border-primary/10 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Logo />
-          <Link href="/"><Button variant="ghost" className="font-bold">Home</Button></Link>
-        </div>
-      </nav>
-
+    <div className="min-h-screen bg-background flex flex-col pt-24">
       <div className="max-w-7xl mx-auto px-6 py-20 flex-1 w-full">
         <div className="grid lg:grid-cols-2 gap-20 items-start">
           <div className="space-y-12">

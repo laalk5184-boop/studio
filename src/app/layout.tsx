@@ -4,6 +4,7 @@ import './globals.css';
 import { StickySocials } from '@/components/StickySocials';
 import { GlobalFeatures } from '@/components/GlobalFeatures';
 import { Toaster } from '@/components/ui/toaster';
+import { Navbar } from '@/components/Navbar';
 
 export const metadata: Metadata = {
   title: 'STN ESTATE | Karachi\'s Premier Property Platform',
@@ -24,9 +25,12 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground">
         <Toaster />
+        <Navbar />
         <StickySocials />
         <GlobalFeatures />
-        {children}
+        <div className="pt-nav">
+          {children}
+        </div>
       </body>
     </html>
   );

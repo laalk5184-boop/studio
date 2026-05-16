@@ -3,13 +3,13 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Logo } from '@/components/Logo';
 import { PROPERTIES, Property } from '@/app/data/mock-data';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ArrowLeft, Trash2, MapPin, Check, X } from 'lucide-react';
 import Image from 'next/image';
 import { Footer } from '@/components/Footer';
+import { Badge } from '@/components/ui/badge';
 
 export default function ComparePage() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -28,16 +28,7 @@ export default function ComparePage() {
   const compareProperties = PROPERTIES.filter(p => compareIds.includes(p.id));
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <nav className="glass sticky top-0 z-50 py-4 px-6 border-b border-primary/10">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Logo />
-          <Link href="/marketplace">
-            <Button variant="ghost" className="font-bold"><ArrowLeft className="w-4 h-4 mr-2" /> Back to Marketplace</Button>
-          </Link>
-        </div>
-      </nav>
-
+    <div className="min-h-screen bg-background flex flex-col pt-24">
       <main className="max-w-[1600px] mx-auto px-6 py-20 flex-1 w-full">
         <div className="space-y-12">
           <div className="space-y-4">
