@@ -28,10 +28,34 @@ import {
   Search,
   Lock
 } from 'lucide-react';
+import { toast } from '@/hooks/use-toast';
 
 export default function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const post = BLOG_POSTS.find(p => p.slug === slug);
+
+  const handleShare = () => {
+    if (!post) return;
+    const shareData = {
+      title: post.title,
+      text: `Check out this 2026 Karachi Real Estate Guide: ${post.title}`,
+      url: window.location.href,
+    };
+
+    if (navigator.share) {
+      navigator.share(shareData).catch(() => {
+        // Fallback for browser share failure
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareData.text + ' ' + shareData.url)}`, '_blank');
+      });
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareData.text + ' ' + shareData.url)}`, '_blank');
+    }
+    
+    toast({
+      title: "Share initiated",
+      description: "Opening share options for this 2026 guide.",
+    });
+  };
 
   if (!post) {
     return (
@@ -74,7 +98,10 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
           {renderArticleContent(slug)}
 
           <div className="flex flex-wrap gap-4 pt-12 border-t border-primary/10">
-            <Button className="bg-[#25D366] hover:bg-[#128C7E] text-white font-black rounded-xl h-12 px-6">
+            <Button 
+              onClick={handleShare}
+              className="bg-[#25D366] hover:bg-[#128C7E] text-white font-black rounded-xl h-12 px-6"
+            >
               <Share2 className="w-4 h-4 mr-2" /> Share 2026 Insights
             </Button>
           </div>

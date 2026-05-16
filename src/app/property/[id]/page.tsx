@@ -58,6 +58,27 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
     });
   };
 
+  const handleShare = () => {
+    const shareData = {
+      title: property.title,
+      text: `Check out this 2026 property opportunity in ${property.location}: ${property.title}`,
+      url: window.location.href,
+    };
+
+    if (navigator.share) {
+      navigator.share(shareData).catch(() => {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareData.text + ' ' + shareData.url)}`, '_blank');
+      });
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareData.text + ' ' + shareData.url)}`, '_blank');
+    }
+    
+    toast({
+      title: "Share initiated",
+      description: "Opening share options for this property.",
+    });
+  };
+
   const handleScheduleVisit = async () => {
     if (!date) return;
     setIsBooking(true);
@@ -78,7 +99,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
             <Link href="/marketplace">
               <Button variant="ghost" className="font-bold"><ArrowLeft className="w-4 h-4 mr-2" /> Karachi Marketplace</Button>
             </Link>
-            <Button variant="outline" className="rounded-full" onClick={() => handleAction("Sharing options coming soon")}><Share2 className="w-4 h-4" /></Button>
+            <Button variant="outline" className="rounded-full" onClick={handleShare}><Share2 className="w-4 h-4" /></Button>
             <Button variant="outline" className="rounded-full text-red-500" onClick={() => handleAction("Saved to favorites")}><Heart className="w-4 h-4" /></Button>
           </div>
         </div>
